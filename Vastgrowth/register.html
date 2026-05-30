@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Daftar Gratis — VastGrowth</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>*{font-family:'Plus Jakarta Sans',sans-serif}
+.goal-btn{transition:all .18s;border:2px solid #E5E7EB;cursor:pointer}
+.goal-btn.selected{border-color:#2563EB;background:#EFF6FF;color:#2563EB}
+.goal-btn.selected .goal-check{display:flex!important}
+.step-dot{transition:all .3s}
+</style>
+</head>
+<body class="bg-[#F8FAFC] min-h-screen antialiased">
+
+<div class="min-h-screen grid lg:grid-cols-2">
+
+  <!-- ── Left panel ── -->
+  <div class="hidden lg:flex flex-col bg-[#0A0A0F] p-12 relative overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-80 h-80 bg-[#FACC15]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-20 left-10 w-60 h-60 bg-[#EC4899]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <a href="index.html" class="flex items-center gap-2 relative z-10">
+      <div class="w-9 h-9 bg-[#FACC15] rounded-xl flex items-center justify-center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 4-6 4 8"/></svg>
+      </div>
+      <span class="text-xl font-black text-white tracking-tight">VastGrowth</span>
+    </a>
+
+    <div class="flex-1 flex flex-col justify-center relative z-10 max-w-sm">
+      <h2 class="text-4xl font-black text-white leading-tight mb-4">Mulai Perjalanan<br/>Karirmu Hari Ini 🚀</h2>
+      <p class="text-gray-400 text-sm leading-relaxed mb-10">Daftar gratis dan dapatkan akses ke learning path yang dipersonalisasi oleh AI, ratusan kursus, dan komunitas pelajar terbaik Indonesia.</p>
+
+      <!-- Feature list -->
+      <ul class="space-y-4">
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 bg-[#FACC15] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i data-lucide="check" class="w-3 h-3 text-[#0A0A0F]"></i>
+          </div>
+          <div>
+            <span class="text-white font-bold text-sm">5 kursus gratis</span>
+            <p class="text-gray-400 text-xs mt-0.5">Akses langsung tanpa kartu kredit</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 bg-[#FACC15] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i data-lucide="check" class="w-3 h-3 text-[#0A0A0F]"></i>
+          </div>
+          <div>
+            <span class="text-white font-bold text-sm">AI Skill Assessment</span>
+            <p class="text-gray-400 text-xs mt-0.5">Roadmap belajar personal sesuai tujuanmu</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 bg-[#FACC15] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i data-lucide="check" class="w-3 h-3 text-[#0A0A0F]"></i>
+          </div>
+          <div>
+            <span class="text-white font-bold text-sm">Komunitas eksklusif</span>
+            <p class="text-gray-400 text-xs mt-0.5">Terhubung dengan 15.000+ pelajar aktif</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-6 h-6 bg-[#FACC15] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+            <i data-lucide="check" class="w-3 h-3 text-[#0A0A0F]"></i>
+          </div>
+          <div>
+            <span class="text-white font-bold text-sm">Sertifikat digital</span>
+            <p class="text-gray-400 text-xs mt-0.5">Diakui oleh 300+ perusahaan partner</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Avatars social proof -->
+    <div class="relative z-10 flex items-center gap-3">
+      <div class="flex -space-x-2">
+        <div class="w-9 h-9 rounded-full bg-[#EC4899] border-2 border-[#0A0A0F] flex items-center justify-center text-white text-xs font-black">WG</div>
+        <div class="w-9 h-9 rounded-full bg-[#F65616] border-2 border-[#0A0A0F] flex items-center justify-center text-white text-xs font-black">RS</div>
+        <div class="w-9 h-9 rounded-full bg-[#2563EB] border-2 border-[#0A0A0F] flex items-center justify-center text-white text-xs font-black">NA</div>
+        <div class="w-9 h-9 rounded-full bg-[#8B5CF6] border-2 border-[#0A0A0F] flex items-center justify-center text-white text-xs font-black">+</div>
+      </div>
+      <p class="text-gray-400 text-xs"><span class="text-white font-bold">15.000+</span> pelajar sudah bergabung</p>
+    </div>
+  </div>
+
+  <!-- ── Right panel (form) ── -->
+  <div class="flex flex-col justify-center items-center p-8 lg:p-12 xl:p-16">
+    <!-- Mobile logo -->
+    <a href="index.html" class="flex items-center gap-2 mb-8 lg:hidden">
+      <div class="w-8 h-8 bg-[#FACC15] rounded-lg flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 4-6 4 8"/></svg>
+      </div>
+      <span class="text-xl font-black text-[#0A0A0F]">VastGrowth</span>
+    </a>
+
+    <div class="w-full max-w-md">
+
+      <!-- Step indicator -->
+      <div class="flex items-center gap-2 mb-8">
+        <div class="flex items-center gap-2">
+          <div id="dot1" class="step-dot w-8 h-8 rounded-full bg-[#0A0A0F] text-white text-xs font-black flex items-center justify-center">1</div>
+          <span id="lab1" class="text-xs font-bold text-[#0A0A0F]">Akun</span>
+        </div>
+        <div class="flex-1 h-0.5 bg-gray-200 mx-1" id="line12"></div>
+        <div class="flex items-center gap-2">
+          <div id="dot2" class="step-dot w-8 h-8 rounded-full bg-gray-200 text-gray-400 text-xs font-black flex items-center justify-center">2</div>
+          <span id="lab2" class="text-xs font-bold text-gray-400">Tujuan</span>
+        </div>
+        <div class="flex-1 h-0.5 bg-gray-200 mx-1" id="line23"></div>
+        <div class="flex items-center gap-2">
+          <div id="dot3" class="step-dot w-8 h-8 rounded-full bg-gray-200 text-gray-400 text-xs font-black flex items-center justify-center">3</div>
+          <span id="lab3" class="text-xs font-bold text-gray-400">Selesai</span>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <h1 class="text-3xl font-black text-[#0A0A0F] mb-1">Buat Akun Gratis</h1>
+        <p class="text-gray-500 text-sm mb-7">Sudah punya akun? <a href="login.html" class="text-[#2563EB] font-bold hover:underline">Masuk di sini</a></p>
+
+        <div id="s1-error" class="hidden bg-red-50 border border-red-200 rounded-xl p-3 mb-5 flex items-center gap-2 text-red-600 text-sm">
+          <i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0"></i>
+          <span id="s1-err-msg"></span>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-bold text-[#0A0A0F] mb-1.5">Nama Lengkap</label>
+            <input id="name" type="text" placeholder="John Doe" autocomplete="name"
+              class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm text-[#0A0A0F] placeholder-gray-400 focus:outline-none focus:border-[#2563EB] transition-colors bg-white"/>
+            <p id="name-err" class="hidden text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-bold text-[#0A0A0F] mb-1.5">Email</label>
+            <input id="email" type="email" placeholder="nama@email.com" autocomplete="email"
+              class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm text-[#0A0A0F] placeholder-gray-400 focus:outline-none focus:border-[#2563EB] transition-colors bg-white"/>
+            <p id="email-err" class="hidden text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label for="password" class="block text-sm font-bold text-[#0A0A0F] mb-1.5">Password</label>
+            <div class="relative">
+              <input id="password" type="password" placeholder="Min. 8 karakter" autocomplete="new-password"
+                class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 pr-12 text-sm text-[#0A0A0F] placeholder-gray-400 focus:outline-none focus:border-[#2563EB] transition-colors bg-white"/>
+              <button type="button" id="toggle-pw" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="eye" class="w-4 h-4"></i></button>
+            </div>
+            <!-- Password strength -->
+            <div class="mt-2 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="pw-strength-bar" class="h-full rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+            <p id="pw-strength-txt" class="text-xs text-gray-400 mt-1"></p>
+            <p id="pw-err" class="hidden text-red-500 text-xs mt-1"></p>
+          </div>
+          <div>
+            <label for="confirm" class="block text-sm font-bold text-[#0A0A0F] mb-1.5">Konfirmasi Password</label>
+            <input id="confirm" type="password" placeholder="Ulangi password" autocomplete="new-password"
+              class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-sm text-[#0A0A0F] placeholder-gray-400 focus:outline-none focus:border-[#2563EB] transition-colors bg-white"/>
+            <p id="confirm-err" class="hidden text-red-500 text-xs mt-1"></p>
+          </div>
+
+          <button id="next-btn" onclick="goStep2()" class="w-full bg-[#FACC15] text-[#0A0A0F] font-black text-sm py-3.5 rounded-xl hover:bg-[#F59E0B] transition-colors flex items-center justify-center gap-2 cursor-pointer mt-2">
+            Lanjutkan <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" class="hidden">
+        <h1 class="text-3xl font-black text-[#0A0A0F] mb-1">Apa Tujuanmu?</h1>
+        <p class="text-gray-500 text-sm mb-7">Pilih satu tujuan utama agar AI kami bisa membuat learning path yang tepat untukmu.</p>
+
+        <div class="grid grid-cols-2 gap-3 mb-6" id="goal-grid">
+          <button class="goal-btn rounded-2xl p-4 text-left relative" data-goal="job">
+            <div class="goal-check hidden absolute top-3 right-3 w-5 h-5 bg-[#2563EB] rounded-full items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3 text-white"></i>
+            </div>
+            <div class="text-2xl mb-2">💼</div>
+            <div class="font-bold text-sm text-[#0A0A0F]">Dapat Pekerjaan</div>
+            <div class="text-xs text-gray-500 mt-0.5">Cari kerja baru yang sesuai</div>
+          </button>
+          <button class="goal-btn rounded-2xl p-4 text-left relative" data-goal="upskill">
+            <div class="goal-check hidden absolute top-3 right-3 w-5 h-5 bg-[#2563EB] rounded-full items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3 text-white"></i>
+            </div>
+            <div class="text-2xl mb-2">📈</div>
+            <div class="font-bold text-sm text-[#0A0A0F]">Naik Jabatan</div>
+            <div class="text-xs text-gray-500 mt-0.5">Tingkatkan karir saat ini</div>
+          </button>
+          <button class="goal-btn rounded-2xl p-4 text-left relative" data-goal="switch">
+            <div class="goal-check hidden absolute top-3 right-3 w-5 h-5 bg-[#2563EB] rounded-full items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3 text-white"></i>
+            </div>
+            <div class="text-2xl mb-2">🔄</div>
+            <div class="font-bold text-sm text-[#0A0A0F]">Pindah Bidang</div>
+            <div class="text-xs text-gray-500 mt-0.5">Career switch ke industri baru</div>
+          </button>
+          <button class="goal-btn rounded-2xl p-4 text-left relative" data-goal="startup">
+            <div class="goal-check hidden absolute top-3 right-3 w-5 h-5 bg-[#2563EB] rounded-full items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3 text-white"></i>
+            </div>
+            <div class="text-2xl mb-2">🚀</div>
+            <div class="font-bold text-sm text-[#0A0A0F]">Bangun Startup</div>
+            <div class="text-xs text-gray-500 mt-0.5">Kembangkan bisnis sendiri</div>
+          </button>
+        </div>
+
+        <p id="goal-err" class="hidden text-red-500 text-xs mb-4">Pilih salah satu tujuan</p>
+
+        <div class="flex gap-3">
+          <button onclick="goStep1()" class="flex-1 border-2 border-gray-200 text-[#0A0A0F] font-bold text-sm py-3.5 rounded-xl hover:bg-gray-50 transition-colors cursor-pointer">
+            Kembali
+          </button>
+          <button id="register-btn" onclick="doRegister()" class="flex-[2] bg-[#FACC15] text-[#0A0A0F] font-black text-sm py-3.5 rounded-xl hover:bg-[#F59E0B] transition-colors flex items-center justify-center gap-2 cursor-pointer">
+            Buat Akun <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-gray-400 mt-5">
+          Dengan mendaftar, kamu menyetujui <a href="#" class="text-[#2563EB] hover:underline">Syarat &amp; Ketentuan</a> dan <a href="#" class="text-[#2563EB] hover:underline">Kebijakan Privasi</a> kami.
+        </p>
+      </div>
+
+      <!-- STEP 3 (success) -->
+      <div id="step3" class="hidden text-center py-4">
+        <div class="w-20 h-20 bg-[#FACC15] rounded-full flex items-center justify-center mx-auto mb-6">
+          <i data-lucide="check" class="w-10 h-10 text-[#0A0A0F]"></i>
+        </div>
+        <h2 class="text-3xl font-black text-[#0A0A0F] mb-2">Akun Berhasil Dibuat!</h2>
+        <p class="text-gray-500 text-sm mb-2">Selamat datang di VastGrowth, <strong id="success-name"></strong>!</p>
+        <p class="text-gray-400 text-xs mb-8">Kamu akan diarahkan ke dashboard dalam <span id="countdown">3</span> detik...</p>
+        <a href="dashboard.html" class="inline-flex items-center gap-2 bg-[#0A0A0F] text-white font-black text-sm px-6 py-3 rounded-xl hover:bg-gray-800 transition-colors">
+          Ke Dashboard <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+const VG={
+  getSession:()=>JSON.parse(localStorage.getItem('vg_session')||'null'),
+  getUsers:()=>JSON.parse(localStorage.getItem('vg_users')||'[]'),
+  register(name,email,pw,goal){
+    const users=this.getUsers();
+    if(users.find(u=>u.email===email))return{ok:false,error:'Email ini sudah terdaftar. Silakan masuk.'};
+    const user={id:Date.now().toString(),name,email,pwd:btoa(pw),goal,joined:new Date().toISOString()};
+    users.push(user);
+    localStorage.setItem('vg_users',JSON.stringify(users));
+    localStorage.setItem('vg_session',JSON.stringify({id:user.id,name,email,avatar:name.slice(0,2).toUpperCase(),joined:user.joined}));
+    return{ok:true};
+  }
+};
+
+if(VG.getSession())window.location.href='dashboard.html';
+
+// Password toggle
+const pwInput=document.getElementById('password');
+document.getElementById('toggle-pw').addEventListener('click',()=>{
+  const show=pwInput.type==='password';
+  pwInput.type=show?'text':'password';
+  document.getElementById('toggle-pw').innerHTML=show?'<i data-lucide="eye-off" class="w-4 h-4"></i>':'<i data-lucide="eye" class="w-4 h-4"></i>';
+  lucide.createIcons();
+});
+
+// Password strength
+pwInput.addEventListener('input',()=>{
+  const v=pwInput.value;
+  const bar=document.getElementById('pw-strength-bar');
+  const txt=document.getElementById('pw-strength-txt');
+  if(!v){bar.style.width='0%';txt.textContent='';return;}
+  let score=0;
+  if(v.length>=8)score++;
+  if(/[A-Z]/.test(v))score++;
+  if(/[0-9]/.test(v))score++;
+  if(/[^A-Za-z0-9]/.test(v))score++;
+  const colors=['#EF4444','#F97316','#FACC15','#22C55E'];
+  const labels=['Terlalu lemah','Lemah','Cukup kuat','Sangat kuat'];
+  bar.style.width=(score*25)+'%';
+  bar.style.background=colors[score-1]||'#E5E7EB';
+  txt.textContent=score?labels[score-1]:'';
+  txt.style.color=colors[score-1]||'#9CA3AF';
+});
+
+// Goal buttons
+let selectedGoal='';
+document.querySelectorAll('.goal-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.goal-btn').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedGoal=btn.dataset.goal;
+    document.getElementById('goal-err').classList.add('hidden');
+    lucide.createIcons();
+  });
+});
+
+function goStep1(){
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('dot2').classList.replace('bg-[#0A0A0F]','bg-gray-200');
+  document.getElementById('dot2').classList.replace('text-white','text-gray-400');
+  document.getElementById('lab2').classList.replace('text-[#0A0A0F]','text-gray-400');
+}
+
+function goStep2(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const pw=document.getElementById('password').value;
+  const confirm=document.getElementById('confirm').value;
+  let valid=true;
+
+  if(!name){document.getElementById('name-err').textContent='Nama wajib diisi';document.getElementById('name-err').classList.remove('hidden');valid=false;}
+  else{document.getElementById('name-err').classList.add('hidden');}
+
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('email-err').textContent='Masukkan email yang valid';document.getElementById('email-err').classList.remove('hidden');valid=false;}
+  else{document.getElementById('email-err').classList.add('hidden');}
+
+  if(pw.length<8){document.getElementById('pw-err').textContent='Password minimal 8 karakter';document.getElementById('pw-err').classList.remove('hidden');valid=false;}
+  else{document.getElementById('pw-err').classList.add('hidden');}
+
+  if(pw!==confirm){document.getElementById('confirm-err').textContent='Password tidak cocok';document.getElementById('confirm-err').classList.remove('hidden');valid=false;}
+  else{document.getElementById('confirm-err').classList.add('hidden');}
+
+  if(!valid)return;
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  // Update dots
+  document.getElementById('dot2').classList.replace('bg-gray-200','bg-[#0A0A0F]');
+  document.getElementById('dot2').classList.replace('text-gray-400','text-white');
+  document.getElementById('lab2').classList.replace('text-gray-400','text-[#0A0A0F]');
+}
+
+async function doRegister(){
+  if(!selectedGoal){document.getElementById('goal-err').classList.remove('hidden');return;}
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const pw=document.getElementById('password').value;
+  const btn=document.getElementById('register-btn');
+
+  btn.disabled=true;
+  btn.innerHTML='<svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-opacity=".75"/></svg> Membuat akun...';
+
+  await new Promise(r=>setTimeout(r,800));
+
+  const res=VG.register(name,email,pw,selectedGoal);
+  if(!res.ok){
+    const errBox=document.getElementById('s1-error');
+    document.getElementById('s1-err-msg').textContent=res.error;
+    btn.disabled=false;
+    btn.innerHTML='Buat Akun <i data-lucide="arrow-right" class="w-4 h-4"></i>';
+    lucide.createIcons();
+    goStep1();
+    errBox.classList.remove('hidden');
+    return;
+  }
+
+  // Success
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step3').classList.remove('hidden');
+  document.getElementById('success-name').textContent=name;
+  // Update dots
+  ['dot2','dot3'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.classList.remove('bg-gray-200','text-gray-400','bg-[#0A0A0F]','text-white');
+    el.classList.add('bg-[#FACC15]','text-[#0A0A0F]');
+  });
+  document.getElementById('lab3').classList.replace('text-gray-400','text-[#0A0A0F]');
+  lucide.createIcons();
+
+  // Countdown
+  let c=3;
+  const interval=setInterval(()=>{
+    c--;
+    document.getElementById('countdown').textContent=c;
+    if(c<=0){clearInterval(interval);window.location.href='dashboard.html';}
+  },1000);
+}
+
+lucide.createIcons();
+</script>
+</body>
+</html>

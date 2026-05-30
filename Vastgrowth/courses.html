@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Semua Kelas — VastGrowth</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+*{font-family:'Plus Jakarta Sans',sans-serif}
+.filter-btn{transition:all .18s;cursor:pointer}
+.filter-btn.active{background:#0A0A0F;color:#fff}
+.course-card{transition:transform .2s,box-shadow .2s}
+.course-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.09)}
+.price-badge{background:linear-gradient(135deg,#FACC15,#F59E0B);color:#0A0A0F}
+</style>
+</head>
+<body class="bg-[#F8FAFC] antialiased text-[#0A0A0F]">
+
+<!-- ───── NAVBAR ───── -->
+<nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center gap-6">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-[#FACC15] rounded-lg flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 4-6 4 8"/></svg>
+      </div>
+      <span class="text-lg font-black text-[#0A0A0F] tracking-tight">VastGrowth</span>
+    </a>
+
+    <div class="flex-1 max-w-md">
+      <div class="relative">
+        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+        <input id="search-input" type="text" placeholder="Cari kursus..." class="w-full pl-9 pr-4 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#2563EB] transition-colors bg-white"/>
+      </div>
+    </div>
+
+    <div class="hidden md:flex items-center gap-3 ml-auto">
+      <div id="nav-guest" class="flex items-center gap-3">
+        <a href="login.html"    class="text-sm font-semibold text-gray-600 hover:text-[#0A0A0F] px-3 py-2">Masuk</a>
+        <a href="register.html" class="bg-[#FACC15] text-[#0A0A0F] text-sm font-black px-4 py-2 rounded-lg hover:bg-[#F59E0B] transition-colors">Daftar Gratis</a>
+      </div>
+      <div id="nav-user" class="hidden flex items-center gap-3">
+        <a href="dashboard.html" class="text-sm font-semibold text-gray-600 hover:text-[#0A0A0F] px-3 py-2 flex items-center gap-2">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+        </a>
+        <div id="user-avatar" class="w-9 h-9 rounded-xl bg-[#0A0A0F] flex items-center justify-center text-[#FACC15] text-xs font-black cursor-pointer">?</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ───── HEADER ───── -->
+<section class="bg-[#0A0A0F] py-14 px-6">
+  <div class="max-w-7xl mx-auto">
+    <p class="text-[#FACC15] text-xs font-bold uppercase tracking-widest mb-2">Semua Program</p>
+    <h1 class="text-4xl md:text-5xl font-black text-white mb-3">Temukan Kursus<br/>yang Tepat Untukmu</h1>
+    <p class="text-gray-400 text-base max-w-xl">Ratusan kursus dari instruktur terbaik Indonesia, dirancang untuk membantu kamu siap kerja lebih cepat.</p>
+  </div>
+</section>
+
+<!-- ───── MAIN ───── -->
+<div class="max-w-7xl mx-auto px-6 py-10">
+  <div class="flex flex-col lg:flex-row gap-8">
+
+    <!-- ── Sidebar filters ── -->
+    <aside class="lg:w-64 flex-shrink-0">
+      <div class="bg-white rounded-2xl border border-gray-100 p-5 sticky top-20">
+
+        <!-- Category -->
+        <div class="mb-6">
+          <p class="text-xs font-black text-[#0A0A0F] uppercase tracking-widest mb-3">Kategori</p>
+          <div class="space-y-1">
+            <button class="filter-btn cat-btn active w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-gray-700" data-cat="all">
+              Semua Kategori <span class="float-right text-gray-400 text-xs font-normal">12</span>
+            </button>
+            <button class="filter-btn cat-btn w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50" data-cat="uiux">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#EC4899] mr-2"></span>UI/UX Design <span class="float-right text-gray-400 text-xs font-normal">2</span>
+            </button>
+            <button class="filter-btn cat-btn w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50" data-cat="data">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#F65616] mr-2"></span>Data Science <span class="float-right text-gray-400 text-xs font-normal">2</span>
+            </button>
+            <button class="filter-btn cat-btn w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50" data-cat="product">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#2563EB] mr-2"></span>Product Mgmt <span class="float-right text-gray-400 text-xs font-normal">2</span>
+            </button>
+            <button class="filter-btn cat-btn w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50" data-cat="engineering">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#8B5CF6] mr-2"></span>Engineering <span class="float-right text-gray-400 text-xs font-normal">2</span>
+            </button>
+            <button class="filter-btn cat-btn w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50" data-cat="marketing">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#10B981] mr-2"></span>Digital Marketing <span class="float-right text-gray-400 text-xs font-normal">2</span>
+            </button>
+            <button class="filter-btn cat-btn w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50" data-cat="business">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#F59E0B] mr-2"></span>Business Dev <span class="float-right text-gray-400 text-xs font-normal">2</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-gray-100 mb-6"/>
+
+        <!-- Level -->
+        <div class="mb-6">
+          <p class="text-xs font-black text-[#0A0A0F] uppercase tracking-widest mb-3">Level</p>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="level-check rounded" value="Beginner" checked/><span class="text-sm text-gray-700">Beginner</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="level-check rounded" value="Intermediate" checked/><span class="text-sm text-gray-700">Intermediate</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="level-check rounded" value="Advanced" checked/><span class="text-sm text-gray-700">Advanced</span></label>
+          </div>
+        </div>
+
+        <hr class="border-gray-100 mb-6"/>
+
+        <!-- Sort -->
+        <div>
+          <p class="text-xs font-black text-[#0A0A0F] uppercase tracking-widest mb-3">Urutkan</p>
+          <select id="sort-select" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-[#2563EB] cursor-pointer">
+            <option value="popular">Paling Populer</option>
+            <option value="rating">Rating Tertinggi</option>
+            <option value="price-asc">Harga: Rendah ke Tinggi</option>
+            <option value="price-desc">Harga: Tinggi ke Rendah</option>
+          </select>
+        </div>
+
+        <button onclick="resetFilters()" class="mt-5 w-full border-2 border-gray-200 text-gray-600 text-sm font-bold py-2.5 rounded-xl hover:bg-gray-50 transition-colors cursor-pointer">
+          Reset Filter
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Course grid ── -->
+    <div class="flex-1 min-w-0">
+      <!-- Results bar -->
+      <div class="flex items-center justify-between mb-6">
+        <p id="result-count" class="text-sm font-semibold text-gray-600">Menampilkan <strong class="text-[#0A0A0F]">12</strong> kursus</p>
+        <!-- Mobile filter -->
+        <button class="lg:hidden flex items-center gap-2 text-sm font-bold text-[#0A0A0F] border-2 border-gray-200 px-4 py-2 rounded-xl hover:bg-gray-50 cursor-pointer">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Filter
+        </button>
+      </div>
+
+      <!-- Grid -->
+      <div id="course-grid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="hidden text-center py-20">
+        <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="search-x" class="w-8 h-8 text-gray-400"></i>
+        </div>
+        <h3 class="font-black text-[#0A0A0F] mb-2">Kursus Tidak Ditemukan</h3>
+        <p class="text-gray-400 text-sm mb-4">Coba ubah kata kunci pencarian atau filter yang dipilih.</p>
+        <button onclick="resetFilters()" class="text-sm font-bold text-[#2563EB] border-2 border-[#2563EB] px-5 py-2.5 rounded-xl hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer">Reset Filter</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Enroll Modal ── -->
+<div id="enroll-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-xl font-black text-[#0A0A0F]" id="modal-title">Daftar Kursus</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-xl hover:bg-gray-100 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── FOOTER ───── -->
+<footer class="bg-[#0A0A0F] text-gray-400 py-10 px-6 mt-16">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+    <div class="flex items-center gap-2">
+      <div class="w-7 h-7 bg-[#FACC15] rounded-lg flex items-center justify-center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 4-6 4 8"/></svg>
+      </div>
+      <span class="font-black text-white text-sm">VastGrowth</span>
+    </div>
+    <p class="text-xs">&copy; 2026 VastGrowth. Platform Skill Siap Kerja #1 di Indonesia.</p>
+    <div class="flex gap-4 text-xs">
+      <a href="#" class="hover:text-[#FACC15]">Privasi</a>
+      <a href="#" class="hover:text-[#FACC15]">Syarat</a>
+      <a href="index.html" class="hover:text-[#FACC15]">Beranda</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const VG={getSession:()=>JSON.parse(localStorage.getItem('vg_session')||'null'),logout(){localStorage.removeItem('vg_session');window.location.href='login.html'}};
+
+// Auth state
+(function(){
+  const s=VG.getSession();
+  if(s){
+    document.getElementById('nav-guest').classList.add('hidden');
+    document.getElementById('nav-user').classList.remove('hidden');
+    document.getElementById('user-avatar').textContent=s.avatar||s.name.slice(0,2).toUpperCase();
+  }
+})();
+
+const COURSES=[
+  {id:1,title:'UI/UX Design Fundamentals',cat:'uiux',catLabel:'UI/UX Design',color:'#EC4899',icon:'pen-tool',instructor:'Budi Santoso',duration:'12 minggu',level:'Beginner',rating:4.9,students:2341,price:1200000,badge:'Terlaris',desc:'Pelajari dasar-dasar desain UI/UX dari nol. Mulai dari user research hingga prototyping di Figma.'},
+  {id:2,title:'Data Analytics with Python',cat:'data',catLabel:'Data Science',color:'#F65616',icon:'bar-chart-3',instructor:'Sari Dewi',duration:'16 minggu',level:'Intermediate',rating:4.8,students:1892,price:1500000,badge:'Populer',desc:'Kuasai Python, SQL, dan data visualization untuk mengambil keputusan berbasis data.'},
+  {id:3,title:'Product Management Essentials',cat:'product',catLabel:'Product Mgmt',color:'#2563EB',icon:'layers',instructor:'Ari Wibowo',duration:'14 minggu',level:'Beginner',rating:4.9,students:1567,price:1350000,badge:'',desc:'Pelajari cara memimpin produk digital dari ideation hingga launch menggunakan metodologi Agile.'},
+  {id:4,title:'Full Stack Web Development',cat:'engineering',catLabel:'Engineering',color:'#8B5CF6',icon:'code-2',instructor:'Kevin Tanaka',duration:'24 minggu',level:'Intermediate',rating:4.7,students:3210,price:2000000,badge:'Unggulan',desc:'Bangun aplikasi web full stack menggunakan JavaScript, React, Node.js, dan database modern.'},
+  {id:5,title:'Digital Marketing Strategy',cat:'marketing',catLabel:'Digital Marketing',color:'#10B981',icon:'megaphone',instructor:'Maya Putri',duration:'10 minggu',level:'Beginner',rating:4.8,students:2890,price:950000,badge:'Terlaris',desc:'Kuasai strategi pemasaran digital mulai dari SEO, SEM, Social Media hingga Email Marketing.'},
+  {id:6,title:'Business Development & Strategy',cat:'business',catLabel:'Business Dev',color:'#F59E0B',icon:'trending-up',instructor:'Reza Pratama',duration:'12 minggu',level:'Intermediate',rating:4.6,students:987,price:1100000,badge:'',desc:'Pelajari cara mengembangkan bisnis secara strategis, dari analisis pasar hingga negosiasi.'},
+  {id:7,title:'Advanced UX Research',cat:'uiux',catLabel:'UI/UX Design',color:'#EC4899',icon:'search',instructor:'Dini Rahayu',duration:'8 minggu',level:'Advanced',rating:4.9,students:654,price:1400000,badge:'Baru',desc:'Deep dive ke metodologi riset UX tingkat lanjut: ethnography, contextual inquiry, dan advanced usability testing.'},
+  {id:8,title:'Machine Learning for Business',cat:'data',catLabel:'Data Science',color:'#F65616',icon:'brain-circuit',instructor:'Ahmad Fauzi',duration:'20 minggu',level:'Advanced',rating:4.7,students:892,price:2200000,badge:'',desc:'Terapkan machine learning untuk memecahkan masalah bisnis nyata menggunakan Python dan scikit-learn.'},
+  {id:9,title:'Growth Product Management',cat:'product',catLabel:'Product Mgmt',color:'#2563EB',icon:'rocket',instructor:'Indah Lestari',duration:'10 minggu',level:'Advanced',rating:4.8,students:743,price:1600000,badge:'Baru',desc:'Pelajari strategi growth hacking dan product-led growth untuk menskalakan produk digital secara agresif.'},
+  {id:10,title:'React & Next.js Mastery',cat:'engineering',catLabel:'Engineering',color:'#8B5CF6',icon:'code-2',instructor:'David Candra',duration:'18 minggu',level:'Intermediate',rating:4.9,students:2134,price:1800000,badge:'Populer',desc:'Kuasai React dan Next.js dari dasar hingga advanced patterns. Termasuk TypeScript, testing, dan deployment.'},
+  {id:11,title:'SEO & Content Marketing',cat:'marketing',catLabel:'Digital Marketing',color:'#10B981',icon:'file-text',instructor:'Nadia Sari',duration:'8 minggu',level:'Beginner',rating:4.7,students:1567,price:850000,badge:'',desc:'Optimalkan website untuk mesin pencari dan buat konten yang menarik audiens dan mengkonversi.'},
+  {id:12,title:'Financial Modeling & Analysis',cat:'business',catLabel:'Business Dev',color:'#F59E0B',icon:'calculator',instructor:'Fajar Nugroho',duration:'12 minggu',level:'Intermediate',rating:4.8,students:876,price:1250000,badge:'Terlaris',desc:'Bangun model keuangan profesional menggunakan Excel dan analisis bisnis untuk pengambilan keputusan.'},
+];
+
+let activeCat='all';
+let searchQuery='';
+let activeLevels=new Set(['Beginner','Intermediate','Advanced']);
+let sortBy='popular';
+
+function fmtPrice(p){return'Rp '+p.toLocaleString('id-ID').replace(/,/g,'.');}
+
+function renderCourses(){
+  let list=[...COURSES];
+  // filter cat
+  if(activeCat!=='all')list=list.filter(c=>c.cat===activeCat);
+  // filter level
+  list=list.filter(c=>activeLevels.has(c.level));
+  // search
+  if(searchQuery)list=list.filter(c=>c.title.toLowerCase().includes(searchQuery)||c.instructor.toLowerCase().includes(searchQuery)||c.catLabel.toLowerCase().includes(searchQuery));
+  // sort
+  if(sortBy==='rating')list.sort((a,b)=>b.rating-a.rating);
+  else if(sortBy==='price-asc')list.sort((a,b)=>a.price-b.price);
+  else if(sortBy==='price-desc')list.sort((a,b)=>b.price-a.price);
+  else list.sort((a,b)=>b.students-a.students);
+
+  const grid=document.getElementById('course-grid');
+  const empty=document.getElementById('empty-state');
+  document.getElementById('result-count').innerHTML=`Menampilkan <strong class="text-[#0A0A0F]">${list.length}</strong> kursus`;
+
+  if(!list.length){grid.innerHTML='';empty.classList.remove('hidden');return;}
+  empty.classList.add('hidden');
+
+  grid.innerHTML=list.map(c=>`
+  <div class="course-card bg-white rounded-2xl border border-gray-100 overflow-hidden" data-id="${c.id}">
+    <div class="h-2" style="background:${c.color}"></div>
+    <div class="p-5">
+      <div class="flex items-start justify-between mb-3">
+        <div class="text-xs font-black uppercase tracking-widest" style="color:${c.color}">${c.catLabel}</div>
+        ${c.badge?`<span class="text-xs font-black px-2 py-0.5 rounded-full price-badge">${c.badge}</span>`:''}
+      </div>
+      <h3 class="font-black text-[#0A0A0F] text-sm mb-1 leading-snug">${c.title}</h3>
+      <p class="text-xs text-gray-400 mb-3">${c.instructor} · ${c.duration}</p>
+      <p class="text-xs text-gray-500 mb-4 leading-relaxed line-clamp-2">${c.desc}</p>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="text-xs px-2.5 py-1 rounded-full font-semibold" style="background:${c.color}15;color:${c.color}">${c.level}</span>
+        <div class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3" style="color:#FACC15;fill:#FACC15"></i><span class="text-xs font-bold">${c.rating}</span></div>
+        <span class="text-xs text-gray-400">${c.students.toLocaleString('id-ID')} pelajar</span>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-gray-50">
+        <span class="font-black text-[#0A0A0F]">${fmtPrice(c.price)}</span>
+        <button onclick="enrollCourse(${c.id})" class="text-xs font-black px-4 py-2 rounded-xl text-white cursor-pointer hover:opacity-90 transition-opacity" style="background:${c.color}">
+          Daftar Kelas
+        </button>
+      </div>
+    </div>
+  </div>`).join('');
+  lucide.createIcons();
+}
+
+function enrollCourse(id){
+  const c=COURSES.find(x=>x.id===id);
+  const session=VG.getSession();
+  const modal=document.getElementById('enroll-modal');
+  const body=document.getElementById('modal-body');
+  document.getElementById('modal-title').textContent=c.title;
+
+  if(!session){
+    body.innerHTML=`
+    <div class="text-center py-4">
+      <div class="w-14 h-14 bg-[#FACC15]/15 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="lock" class="w-7 h-7 text-[#F59E0B]"></i>
+      </div>
+      <h4 class="font-black text-[#0A0A0F] mb-2">Login Diperlukan</h4>
+      <p class="text-sm text-gray-500 mb-6">Kamu perlu masuk atau daftar terlebih dahulu untuk mengikuti kursus ini.</p>
+      <div class="flex gap-3">
+        <a href="login.html" class="flex-1 text-center bg-[#0A0A0F] text-white font-black text-sm py-3 rounded-xl hover:bg-gray-800 transition-colors">Masuk</a>
+        <a href="register.html" class="flex-1 text-center bg-[#FACC15] text-[#0A0A0F] font-black text-sm py-3 rounded-xl hover:bg-[#F59E0B] transition-colors">Daftar Gratis</a>
+      </div>
+    </div>`;
+  } else {
+    body.innerHTML=`
+    <div class="bg-gray-50 rounded-xl p-4 mb-5">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:${c.color}20"><i data-lucide="${c.icon}" class="w-5 h-5" style="color:${c.color}"></i></div>
+        <div><p class="font-black text-sm text-[#0A0A0F]">${c.title}</p><p class="text-xs text-gray-400">${c.instructor} · ${c.duration} · ${c.level}</p></div>
+      </div>
+    </div>
+    <div class="flex items-center justify-between mb-5 p-3 bg-[#FACC15]/10 rounded-xl border border-[#FACC15]/30">
+      <span class="text-sm font-semibold text-[#0A0A0F]">Total pembayaran</span>
+      <span class="text-lg font-black text-[#0A0A0F]">${fmtPrice(c.price)}</span>
+    </div>
+    <div class="space-y-2 text-sm text-gray-600 mb-6">
+      <div class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>Akses seumur hidup ke semua materi</div>
+      <div class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>Sertifikat resmi setelah selesai</div>
+      <div class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>Sesi mentorship 1-on-1</div>
+      <div class="flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>Project nyata untuk portfolio</div>
+    </div>
+    <button onclick="confirmEnroll()" class="w-full font-black text-sm py-3.5 rounded-xl text-white cursor-pointer hover:opacity-90 transition-opacity" style="background:${c.color}">
+      Konfirmasi Pendaftaran
+    </button>
+    <p class="text-center text-xs text-gray-400 mt-3">Pembayaran aman · Garansi uang kembali 7 hari</p>`;
+  }
+
+  modal.classList.remove('hidden');
+  lucide.createIcons();
+}
+
+function confirmEnroll(){
+  const body=document.getElementById('modal-body');
+  body.innerHTML=`
+  <div class="text-center py-6">
+    <div class="w-16 h-16 bg-[#FACC15] rounded-full flex items-center justify-center mx-auto mb-4">
+      <i data-lucide="check" class="w-8 h-8 text-[#0A0A0F]"></i>
+    </div>
+    <h4 class="font-black text-[#0A0A0F] text-lg mb-2">Pendaftaran Berhasil!</h4>
+    <p class="text-sm text-gray-500 mb-6">Kursus sudah ditambahkan ke dashboard kamu. Selamat belajar!</p>
+    <a href="dashboard.html" class="inline-flex items-center gap-2 bg-[#0A0A0F] text-white font-black text-sm px-6 py-3 rounded-xl hover:bg-gray-800 transition-colors">
+      Mulai Belajar <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </a>
+  </div>`;
+  lucide.createIcons();
+}
+
+function closeModal(){
+  document.getElementById('enroll-modal').classList.add('hidden');
+}
+
+// Close modal on backdrop click
+document.getElementById('enroll-modal').addEventListener('click',function(e){
+  if(e.target===this)closeModal();
+});
+
+function resetFilters(){
+  activeCat='all';
+  searchQuery='';
+  document.getElementById('search-input').value='';
+  document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');if(b.dataset.cat==='all')b.classList.add('active');});
+  document.querySelectorAll('.level-check').forEach(c=>c.checked=true);
+  activeLevels=new Set(['Beginner','Intermediate','Advanced']);
+  sortBy='popular';
+  document.getElementById('sort-select').value='popular';
+  renderCourses();
+}
+
+// Events
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat=btn.dataset.cat;
+    renderCourses();
+  });
+});
+
+document.querySelectorAll('.level-check').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    activeLevels=new Set([...document.querySelectorAll('.level-check:checked')].map(c=>c.value));
+    renderCourses();
+  });
+});
+
+document.getElementById('sort-select').addEventListener('change',e=>{sortBy=e.target.value;renderCourses();});
+
+document.getElementById('search-input').addEventListener('input',e=>{
+  searchQuery=e.target.value.toLowerCase().trim();
+  renderCourses();
+});
+
+// Read URL param
+const urlCat=new URLSearchParams(window.location.search).get('cat');
+if(urlCat){
+  activeCat=urlCat;
+  document.querySelectorAll('.cat-btn').forEach(b=>{
+    b.classList.remove('active');
+    if(b.dataset.cat===urlCat)b.classList.add('active');
+  });
+}
+
+renderCourses();
+lucide.createIcons();
+</script>
+</body>
+</html>

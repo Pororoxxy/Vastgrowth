@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>VastGrowth — Platform Skill Siap Kerja #1 di Indonesia</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif']},colors:{dark:'#0A0A0F',yellow:'#FACC15','yellow-h':'#F59E0B',primary:'#2563EB'}}}}
+</script>
+<style>
+*{font-family:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+.nav-scrolled{background:#fff!important;box-shadow:0 1px 12px rgba(0,0,0,.08)}
+.prog-card:hover .prog-arrow{transform:translateX(4px)}
+.prog-arrow{transition:transform .2s}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-answer.open{max-height:600px}
+.faq-icon{transition:transform .3s}
+.faq-icon.open{transform:rotate(45deg)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease forwards}
+.marquee-track{display:flex;gap:2rem;animation:marquee 22s linear infinite;white-space:nowrap}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes shapeEntry{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shapeFloat{from{transform:translateY(-15px)}to{transform:translateY(15px)}}
+.shape-enter{opacity:0;animation:shapeEntry 2.4s cubic-bezier(0.23,0.86,0.39,0.96) forwards}
+.shape-float{animation:shapeFloat 12s ease-in-out infinite alternate}
+</style>
+</head>
+<body class="bg-white text-[#0A0A0F] antialiased">
+
+<!-- ───── NAVBAR ───── -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-transparent">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center gap-8">
+    <!-- Logo -->
+    <a href="index.html" class="flex items-center gap-2 mr-4">
+      <div class="w-8 h-8 bg-[#FACC15] rounded-lg flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 4-6 4 8"/></svg>
+      </div>
+      <span class="text-lg font-black tracking-tight text-white" id="nav-logo-text">VastGrowth</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-1 flex-1">
+      <!-- Programs dropdown -->
+      <div class="relative group">
+        <button class="nav-link flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-semibold text-white/80 hover:text-white transition-colors" id="prog-btn">
+          Program <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+        </button>
+        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+          <a href="courses.html?cat=uiux"        class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 text-[#0A0A0F]"><span class="w-2.5 h-2.5 rounded-full bg-[#EC4899] flex-shrink-0"></span><span class="text-sm font-semibold">UI/UX Design</span></a>
+          <a href="courses.html?cat=data"        class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 text-[#0A0A0F]"><span class="w-2.5 h-2.5 rounded-full bg-[#F65616] flex-shrink-0"></span><span class="text-sm font-semibold">Data Science</span></a>
+          <a href="courses.html?cat=product"     class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 text-[#0A0A0F]"><span class="w-2.5 h-2.5 rounded-full bg-[#2563EB] flex-shrink-0"></span><span class="text-sm font-semibold">Product Management</span></a>
+          <a href="courses.html?cat=engineering" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 text-[#0A0A0F]"><span class="w-2.5 h-2.5 rounded-full bg-[#8B5CF6] flex-shrink-0"></span><span class="text-sm font-semibold">Software Engineering</span></a>
+          <a href="courses.html?cat=marketing"   class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 text-[#0A0A0F]"><span class="w-2.5 h-2.5 rounded-full bg-[#10B981] flex-shrink-0"></span><span class="text-sm font-semibold">Digital Marketing</span></a>
+          <a href="courses.html?cat=business"    class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 text-[#0A0A0F]"><span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] flex-shrink-0"></span><span class="text-sm font-semibold">Business Development</span></a>
+        </div>
+      </div>
+      <a href="courses.html"  class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-white/80 hover:text-white transition-colors">Kelas</a>
+      <a href="#how"          class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-white/80 hover:text-white transition-colors">Cara Kerja</a>
+      <a href="#testimonials" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-white/80 hover:text-white transition-colors">Kisah Sukses</a>
+    </div>
+
+    <!-- Auth -->
+    <div class="hidden md:flex items-center gap-3 ml-auto">
+      <div id="nav-guest" class="flex items-center gap-3">
+        <a href="login.html"    class="text-sm font-semibold text-white/80 hover:text-white transition-colors px-3 py-2">Masuk</a>
+        <a href="register.html" class="bg-[#FACC15] text-[#0A0A0F] text-sm font-bold px-4 py-2 rounded-lg hover:bg-[#F59E0B] transition-colors">Daftar Gratis</a>
+      </div>
+      <div id="nav-user" class="hidden flex items-center gap-3">
+        <a href="dashboard.html" class="text-sm font-semibold text-white/80 hover:text-white transition-colors px-3 py-2">Dashboard</a>
+        <button onclick="VG.logout()" class="bg-white/10 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-white/20 transition-colors cursor-pointer">Keluar</button>
+      </div>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="mob-btn" class="md:hidden ml-auto text-white p-2" aria-label="menu">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mob-menu" class="md:hidden hidden bg-white border-t border-gray-100 px-6 py-4 space-y-1">
+    <a href="courses.html"  class="block py-2.5 text-sm font-semibold text-[#0A0A0F] hover:text-[#2563EB]">Kelas</a>
+    <a href="#how"          class="block py-2.5 text-sm font-semibold text-[#0A0A0F] hover:text-[#2563EB]">Cara Kerja</a>
+    <a href="#testimonials" class="block py-2.5 text-sm font-semibold text-[#0A0A0F] hover:text-[#2563EB]">Kisah Sukses</a>
+    <hr class="my-2 border-gray-100"/>
+    <div id="mob-guest">
+      <a href="login.html"    class="block py-2.5 text-sm font-semibold text-[#0A0A0F]">Masuk</a>
+      <a href="register.html" class="mt-2 w-full block text-center bg-[#FACC15] text-[#0A0A0F] text-sm font-bold px-4 py-2.5 rounded-lg">Daftar Gratis</a>
+    </div>
+    <div id="mob-user" class="hidden">
+      <a href="dashboard.html" class="block py-2.5 text-sm font-semibold text-[#0A0A0F]">Dashboard</a>
+      <button onclick="VG.logout()" class="mt-2 w-full text-center bg-gray-100 text-[#0A0A0F] text-sm font-bold px-4 py-2.5 rounded-lg cursor-pointer">Keluar</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ───── HERO ───── -->
+<section class="bg-[#0A0A0F] min-h-screen flex flex-col justify-center pt-16 pb-20 px-6 relative overflow-hidden">
+  <!-- BG shapes — kokonut shape-landing-hero style (floating pill shapes) -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    <!-- Shape 1: Large indigo pill, left-center, -15deg -->
+    <div class="absolute shape-enter" style="width:600px;height:140px;top:20%;left:-5%;animation-delay:.3s;">
+      <div class="shape-float" style="width:100%;height:100%;animation-delay:.3s;">
+        <div style="width:100%;height:100%;transform:rotate(-15deg);border-radius:9999px;background:linear-gradient(to right,rgba(99,102,241,0.15),transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:2px solid rgba(255,255,255,0.15);box-shadow:0 8px 32px 0 rgba(255,255,255,0.1);position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,0.2),transparent 60%);"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Shape 2: Medium rose pill, right-bottom, 15deg -->
+    <div class="absolute shape-enter" style="width:500px;height:120px;top:75%;right:0%;animation-delay:.5s;">
+      <div class="shape-float" style="width:100%;height:100%;animation-delay:.5s;">
+        <div style="width:100%;height:100%;transform:rotate(15deg);border-radius:9999px;background:linear-gradient(to right,rgba(244,63,94,0.15),transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:2px solid rgba(255,255,255,0.15);box-shadow:0 8px 32px 0 rgba(255,255,255,0.1);position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,0.2),transparent 60%);"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Shape 3: Violet pill, left-bottom, -8deg -->
+    <div class="absolute shape-enter" style="width:300px;height:80px;bottom:10%;left:10%;animation-delay:.4s;">
+      <div class="shape-float" style="width:100%;height:100%;animation-delay:.4s;">
+        <div style="width:100%;height:100%;transform:rotate(-8deg);border-radius:9999px;background:linear-gradient(to right,rgba(139,92,246,0.15),transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:2px solid rgba(255,255,255,0.15);box-shadow:0 8px 32px 0 rgba(255,255,255,0.1);position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,0.2),transparent 60%);"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Shape 4: Amber pill, right-top, 12deg -->
+    <div class="absolute shape-enter" style="width:200px;height:60px;top:15%;right:20%;animation-delay:.6s;">
+      <div class="shape-float" style="width:100%;height:100%;animation-delay:.6s;">
+        <div style="width:100%;height:100%;transform:rotate(12deg);border-radius:9999px;background:linear-gradient(to right,rgba(245,158,11,0.15),transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:2px solid rgba(255,255,255,0.15);box-shadow:0 8px 32px 0 rgba(255,255,255,0.1);position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,0.2),transparent 60%);"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Shape 5: Cyan pill, left-top, -6deg -->
+    <div class="absolute shape-enter" style="width:150px;height:40px;top:10%;left:25%;animation-delay:.7s;">
+      <div class="shape-float" style="width:100%;height:100%;animation-delay:.7s;">
+        <div style="width:100%;height:100%;transform:rotate(-6deg);border-radius:9999px;background:linear-gradient(to right,rgba(6,182,212,0.15),transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:2px solid rgba(255,255,255,0.15);box-shadow:0 8px 32px 0 rgba(255,255,255,0.1);position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,0.2),transparent 60%);"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Subtle center ambient glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] rounded-full" style="background:rgba(99,102,241,0.05);filter:blur(80px);"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto w-full relative fade-up">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 bg-[#FACC15]/10 border border-[#FACC15]/30 rounded-full px-4 py-1.5 text-[#FACC15] text-xs font-bold mb-8 uppercase tracking-widest">
+      <span class="w-1.5 h-1.5 bg-[#FACC15] rounded-full animate-pulse"></span>
+      Platform Skill Siap Kerja #1 di Indonesia
+    </div>
+
+    <!-- Headline -->
+    <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-6 max-w-4xl">
+      Kuasai Skill,<br/>
+      Raih Karir <span class="text-[#FACC15]">Impianmu.</span>
+    </h1>
+    <p class="text-white/60 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
+      Platform pembelajaran berbasis project nyata, mentorship profesional, dan AI-powered learning path — dirancang untuk membantu kamu siap kerja lebih cepat.
+    </p>
+
+    <!-- CTA -->
+    <div class="flex flex-wrap gap-4 mb-12">
+      <a href="register.html" class="inline-flex items-center gap-2 bg-[#FACC15] text-[#0A0A0F] font-black text-base px-7 py-4 rounded-xl hover:bg-[#F59E0B] transition-colors">
+        Mulai Belajar Gratis
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </a>
+      <a href="courses.html" class="inline-flex items-center gap-2 border-2 border-white/20 text-white font-bold text-base px-7 py-4 rounded-xl hover:border-white/40 hover:bg-white/5 transition-all">
+        Lihat Program
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="flex flex-wrap gap-8 mb-14">
+      <div><div class="text-2xl font-black text-white">15.000+</div><div class="text-white/50 text-sm mt-0.5">Pelajar aktif</div></div>
+      <div class="w-px bg-white/10 hidden sm:block"></div>
+      <div><div class="text-2xl font-black text-white">300+</div><div class="text-white/50 text-sm mt-0.5">Perusahaan hiring</div></div>
+      <div class="w-px bg-white/10 hidden sm:block"></div>
+      <div><div class="text-2xl font-black text-[#FACC15]">89%</div><div class="text-white/50 text-sm mt-0.5">Dapat kerja ≤6 bulan</div></div>
+      <div class="w-px bg-white/10 hidden sm:block"></div>
+      <div><div class="text-2xl font-black text-white">4.9★</div><div class="text-white/50 text-sm mt-0.5">Rating pelajar</div></div>
+    </div>
+
+    <!-- Program pills -->
+    <div class="flex flex-wrap gap-3">
+      <span class="text-white/40 text-sm font-semibold self-center">Pilih jalur karirmu:</span>
+      <a href="courses.html?cat=uiux"        class="inline-flex items-center gap-2 bg-[#EC4899]/15 border border-[#EC4899]/30 text-[#EC4899] text-sm font-bold px-4 py-2 rounded-full hover:bg-[#EC4899]/25 transition-colors">
+        <span class="w-1.5 h-1.5 bg-[#EC4899] rounded-full"></span>UI/UX Design</a>
+      <a href="courses.html?cat=data"        class="inline-flex items-center gap-2 bg-[#F65616]/15 border border-[#F65616]/30 text-[#F65616] text-sm font-bold px-4 py-2 rounded-full hover:bg-[#F65616]/25 transition-colors">
+        <span class="w-1.5 h-1.5 bg-[#F65616] rounded-full"></span>Data Science</a>
+      <a href="courses.html?cat=product"     class="inline-flex items-center gap-2 bg-[#2563EB]/15 border border-[#2563EB]/30 text-[#2563EB] text-sm font-bold px-4 py-2 rounded-full hover:bg-[#2563EB]/25 transition-colors">
+        <span class="w-1.5 h-1.5 bg-[#2563EB] rounded-full"></span>Product Management</a>
+      <a href="courses.html?cat=engineering" class="inline-flex items-center gap-2 bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[#8B5CF6] text-sm font-bold px-4 py-2 rounded-full hover:bg-[#8B5CF6]/25 transition-colors">
+        <span class="w-1.5 h-1.5 bg-[#8B5CF6] rounded-full"></span>Engineering</a>
+      <a href="courses.html?cat=marketing"   class="inline-flex items-center gap-2 bg-[#10B981]/15 border border-[#10B981]/30 text-[#10B981] text-sm font-bold px-4 py-2 rounded-full hover:bg-[#10B981]/25 transition-colors">
+        <span class="w-1.5 h-1.5 bg-[#10B981] rounded-full"></span>Digital Marketing</a>
+      <a href="courses.html?cat=business"    class="inline-flex items-center gap-2 bg-[#F59E0B]/15 border border-[#F59E0B]/30 text-[#F59E0B] text-sm font-bold px-4 py-2 rounded-full hover:bg-[#F59E0B]/25 transition-colors">
+        <span class="w-1.5 h-1.5 bg-[#F59E0B] rounded-full"></span>Business Dev</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───── MARQUEE LOGOS ───── -->
+<section class="bg-[#0A0A0F] border-t border-white/5 py-6 overflow-hidden">
+  <p class="text-center text-white/30 text-xs font-bold uppercase tracking-widest mb-5">Alumni kami kini bekerja di</p>
+  <div class="overflow-hidden">
+    <div class="marquee-track">
+      <span class="text-white/20 font-black text-xl px-4">Gojek</span>
+      <span class="text-white/20 font-black text-xl px-4">Tokopedia</span>
+      <span class="text-white/20 font-black text-xl px-4">Traveloka</span>
+      <span class="text-white/20 font-black text-xl px-4">Shopee</span>
+      <span class="text-white/20 font-black text-xl px-4">OVO</span>
+      <span class="text-white/20 font-black text-xl px-4">Dana</span>
+      <span class="text-white/20 font-black text-xl px-4">Grab</span>
+      <span class="text-white/20 font-black text-xl px-4">Bukalapak</span>
+      <span class="text-white/20 font-black text-xl px-4">Blibli</span>
+      <span class="text-white/20 font-black text-xl px-4">Ruangguru</span>
+      <span class="text-white/20 font-black text-xl px-4">Tiket.com</span>
+      <span class="text-white/20 font-black text-xl px-4">Kopi Kenangan</span>
+      <!-- duplicate -->
+      <span class="text-white/20 font-black text-xl px-4">Gojek</span>
+      <span class="text-white/20 font-black text-xl px-4">Tokopedia</span>
+      <span class="text-white/20 font-black text-xl px-4">Traveloka</span>
+      <span class="text-white/20 font-black text-xl px-4">Shopee</span>
+      <span class="text-white/20 font-black text-xl px-4">OVO</span>
+      <span class="text-white/20 font-black text-xl px-4">Dana</span>
+      <span class="text-white/20 font-black text-xl px-4">Grab</span>
+      <span class="text-white/20 font-black text-xl px-4">Bukalapak</span>
+      <span class="text-white/20 font-black text-xl px-4">Blibli</span>
+      <span class="text-white/20 font-black text-xl px-4">Ruangguru</span>
+      <span class="text-white/20 font-black text-xl px-4">Tiket.com</span>
+      <span class="text-white/20 font-black text-xl px-4">Kopi Kenangan</span>
+    </div>
+  </div>
+</section>
+
+<!-- ───── PROGRAMS ───── -->
+<section id="programs" class="py-24 px-6 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-14">
+      <p class="text-[#2563EB] text-sm font-bold uppercase tracking-widest mb-3">6 Jalur Karir</p>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <h2 class="text-4xl md:text-5xl font-black text-[#0A0A0F] leading-tight max-w-lg">Pilih Jalur Karir<br/>yang Tepat Untukmu</h2>
+        <a href="courses.html" class="text-sm font-bold text-[#2563EB] hover:underline flex items-center gap-1 self-start md:self-auto">Lihat semua program <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <a href="courses.html?cat=uiux" class="prog-card group bg-white rounded-2xl p-6 border border-gray-100 hover:border-[#EC4899]/30 hover:shadow-lg hover:shadow-[#EC4899]/5 transition-all duration-300 block">
+        <div class="w-12 h-12 bg-[#EC4899]/10 rounded-xl flex items-center justify-center mb-5">
+          <i data-lucide="pen-tool" class="w-6 h-6 text-[#EC4899]"></i>
+        </div>
+        <div class="text-xs font-bold text-[#EC4899] uppercase tracking-widest mb-2">UI/UX Design</div>
+        <h3 class="text-xl font-black text-[#0A0A0F] mb-2 leading-tight">Rancang Pengalaman Digital yang Berdampak</h3>
+        <p class="text-sm text-gray-500 mb-5">Figma, Design System, User Research, Prototyping, Usability Testing</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-gray-400">12 minggu · Mulai dari Rp1,2jt</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-[#EC4899] prog-arrow"></i>
+        </div>
+      </a>
+
+      <a href="courses.html?cat=data" class="prog-card group bg-white rounded-2xl p-6 border border-gray-100 hover:border-[#F65616]/30 hover:shadow-lg hover:shadow-[#F65616]/5 transition-all duration-300 block">
+        <div class="w-12 h-12 bg-[#F65616]/10 rounded-xl flex items-center justify-center mb-5">
+          <i data-lucide="bar-chart-3" class="w-6 h-6 text-[#F65616]"></i>
+        </div>
+        <div class="text-xs font-bold text-[#F65616] uppercase tracking-widest mb-2">Data Science</div>
+        <h3 class="text-xl font-black text-[#0A0A0F] mb-2 leading-tight">Ubah Data Menjadi Keputusan Bisnis</h3>
+        <p class="text-sm text-gray-500 mb-5">Python, SQL, Machine Learning, Data Viz, Business Analytics</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-gray-400">16 minggu · Mulai dari Rp1,5jt</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-[#F65616] prog-arrow"></i>
+        </div>
+      </a>
+
+      <a href="courses.html?cat=product" class="prog-card group bg-white rounded-2xl p-6 border border-gray-100 hover:border-[#2563EB]/30 hover:shadow-lg hover:shadow-[#2563EB]/5 transition-all duration-300 block">
+        <div class="w-12 h-12 bg-[#2563EB]/10 rounded-xl flex items-center justify-center mb-5">
+          <i data-lucide="layers" class="w-6 h-6 text-[#2563EB]"></i>
+        </div>
+        <div class="text-xs font-bold text-[#2563EB] uppercase tracking-widest mb-2">Product Management</div>
+        <h3 class="text-xl font-black text-[#0A0A0F] mb-2 leading-tight">Pimpin Produk dari Ide hingga Launch</h3>
+        <p class="text-sm text-gray-500 mb-5">Product Strategy, Roadmap, Agile, OKR, User Stories</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-gray-400">14 minggu · Mulai dari Rp1,35jt</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-[#2563EB] prog-arrow"></i>
+        </div>
+      </a>
+
+      <a href="courses.html?cat=engineering" class="prog-card group bg-white rounded-2xl p-6 border border-gray-100 hover:border-[#8B5CF6]/30 hover:shadow-lg hover:shadow-[#8B5CF6]/5 transition-all duration-300 block">
+        <div class="w-12 h-12 bg-[#8B5CF6]/10 rounded-xl flex items-center justify-center mb-5">
+          <i data-lucide="code-2" class="w-6 h-6 text-[#8B5CF6]"></i>
+        </div>
+        <div class="text-xs font-bold text-[#8B5CF6] uppercase tracking-widest mb-2">Software Engineering</div>
+        <h3 class="text-xl font-black text-[#0A0A0F] mb-2 leading-tight">Build Teknologi yang Mengubah Dunia</h3>
+        <p class="text-sm text-gray-500 mb-5">JavaScript, React, Node.js, Database, System Design</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-gray-400">24 minggu · Mulai dari Rp2jt</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-[#8B5CF6] prog-arrow"></i>
+        </div>
+      </a>
+
+      <a href="courses.html?cat=marketing" class="prog-card group bg-white rounded-2xl p-6 border border-gray-100 hover:border-[#10B981]/30 hover:shadow-lg hover:shadow-[#10B981]/5 transition-all duration-300 block">
+        <div class="w-12 h-12 bg-[#10B981]/10 rounded-xl flex items-center justify-center mb-5">
+          <i data-lucide="megaphone" class="w-6 h-6 text-[#10B981]"></i>
+        </div>
+        <div class="text-xs font-bold text-[#10B981] uppercase tracking-widest mb-2">Digital Marketing</div>
+        <h3 class="text-xl font-black text-[#0A0A0F] mb-2 leading-tight">Kuasai Strategi Pemasaran Digital</h3>
+        <p class="text-sm text-gray-500 mb-5">SEO, SEM, Social Media, Content, Email Marketing</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-gray-400">10 minggu · Mulai dari Rp950rb</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-[#10B981] prog-arrow"></i>
+        </div>
+      </a>
+
+      <a href="courses.html?cat=business" class="prog-card group bg-[#0A0A0F] rounded-2xl p-6 border border-gray-800 hover:border-[#FACC15]/50 transition-all duration-300 block">
+        <div class="w-12 h-12 bg-[#FACC15]/10 rounded-xl flex items-center justify-center mb-5">
+          <i data-lucide="trending-up" class="w-6 h-6 text-[#FACC15]"></i>
+        </div>
+        <div class="text-xs font-bold text-[#FACC15] uppercase tracking-widest mb-2">Business Development</div>
+        <h3 class="text-xl font-black text-white mb-2 leading-tight">Kembangkan Bisnis dengan Strategi Tepat</h3>
+        <p class="text-sm text-gray-400 mb-5">Business Strategy, Sales, Negotiation, Market Analysis</p>
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-gray-500">12 minggu · Mulai dari Rp1,1jt</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-[#FACC15] prog-arrow"></i>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───── HOW IT WORKS ───── -->
+<section id="how" class="py-24 px-6 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-[#2563EB] text-sm font-bold uppercase tracking-widest mb-3">Cara Kerja</p>
+      <h2 class="text-4xl md:text-5xl font-black text-[#0A0A0F]">Dari Daftar Sampai<br/>Dapat Kerja</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 relative">
+      <!-- connector line desktop -->
+      <div class="hidden lg:block absolute top-10 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+      <div class="text-center">
+        <div class="w-16 h-16 bg-[#FACC15] rounded-2xl flex items-center justify-center mx-auto mb-4 text-[#0A0A0F] text-2xl font-black relative z-10">1</div>
+        <h3 class="font-black text-[#0A0A0F] mb-1">Daftar Gratis</h3>
+        <p class="text-sm text-gray-500">Buat akun dalam 30 detik, tanpa kartu kredit.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-[#0A0A0F] rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-black relative z-10">2</div>
+        <h3 class="font-black text-[#0A0A0F] mb-1">AI Assessment</h3>
+        <p class="text-sm text-gray-500">AI analisis skill & buatkan roadmap personal.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-[#EC4899] rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-black relative z-10">3</div>
+        <h3 class="font-black text-[#0A0A0F] mb-1">Belajar & Praktik</h3>
+        <p class="text-sm text-gray-500">Video interaktif + project nyata sesuai industri.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-[#2563EB] rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-black relative z-10">4</div>
+        <h3 class="font-black text-[#0A0A0F] mb-1">Mentorship</h3>
+        <p class="text-sm text-gray-500">Sesi 1-on-1 dengan mentor dari perusahaan top.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-16 h-16 bg-[#10B981] rounded-2xl flex items-center justify-center mx-auto mb-4 text-white text-2xl font-black relative z-10">5</div>
+        <h3 class="font-black text-[#0A0A0F] mb-1">Dapat Kerja!</h3>
+        <p class="text-sm text-gray-500">Portofolio + sertifikat siap untuk melamar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── TESTIMONIALS ───── -->
+<section id="testimonials" class="py-24 px-6 bg-[#F8FAFC]">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-14">
+      <p class="text-[#2563EB] text-sm font-bold uppercase tracking-widest mb-3">Kisah Sukses</p>
+      <h2 class="text-4xl md:text-5xl font-black text-[#0A0A0F] max-w-lg">Mereka Sudah<br/>Membuktikannya</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-md transition-shadow">
+        <div class="flex gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-6 italic">"Setelah 3 bulan di VastGrowth, portfolio UI/UX saya langsung dilirik recruiter Gojek. Dalam seminggu dapat penawaran kerja! Program mentorshipnya benar-benar beda kelas."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-[#EC4899] rounded-full flex items-center justify-center text-white font-black text-sm">WG</div>
+          <div>
+            <div class="font-bold text-[#0A0A0F] text-sm">William G.</div>
+            <div class="text-xs text-gray-400">UI/UX Designer · <span class="font-semibold text-[#EC4899]">Gojek</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#0A0A0F] rounded-2xl p-6 border border-gray-800">
+        <div class="flex gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">"AI assessment-nya sangat akurat! Skill gap saya langsung teridentifikasi dan roadmap-nya betul-betul personal. Dalam 4 bulan gaji saya naik 60% sebagai Data Analyst."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-[#F65616] rounded-full flex items-center justify-center text-white font-black text-sm">RS</div>
+          <div>
+            <div class="font-bold text-white text-sm">Regina S.</div>
+            <div class="text-xs text-gray-400">Data Analyst · <span class="font-semibold text-[#F65616]">Tokopedia</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-md transition-shadow">
+        <div class="flex gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+          <i data-lucide="star" class="w-4 h-4 text-[#FACC15] fill-[#FACC15]"></i>
+        </div>
+        <p class="text-gray-700 text-sm leading-relaxed mb-6 italic">"Dari fresh graduate yang tidak tahu harus mulai dari mana, sekarang saya jadi Product Manager di Traveloka. Project-based learning VastGrowth membuat saya punya experience nyata saat interview."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-[#2563EB] rounded-full flex items-center justify-center text-white font-black text-sm">NA</div>
+          <div>
+            <div class="font-bold text-[#0A0A0F] text-sm">Nicholas A.</div>
+            <div class="text-xs text-gray-400">Product Manager · <span class="font-semibold text-[#2563EB]">Traveloka</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───── FAQ ───── -->
+<section class="py-24 px-6 bg-white">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-14">
+      <p class="text-[#2563EB] text-sm font-bold uppercase tracking-widest mb-3">FAQ</p>
+      <h2 class="text-4xl font-black text-[#0A0A0F]">Pertanyaan yang<br/>Sering Ditanyakan</h2>
+    </div>
+    <div class="space-y-3" id="faq-list">
+
+      <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-gray-100">
+        <button class="faq-btn w-full flex items-center justify-between p-5 text-left cursor-pointer">
+          <span class="font-bold text-[#0A0A0F]">Apakah saya perlu pengalaman coding sebelumnya?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon flex-shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5 pb-5">
+          <p class="text-gray-500 text-sm leading-relaxed">Tidak perlu! Semua program kami dirancang untuk membantu pemula hingga profesional. Program UI/UX, Digital Marketing, dan Business Development sama sekali tidak memerlukan latar belakang teknis. Untuk program Engineering dan Data Science, kami mulai dari dasar dan memastikan kamu paham setiap langkahnya.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-gray-100">
+        <button class="faq-btn w-full flex items-center justify-between p-5 text-left cursor-pointer">
+          <span class="font-bold text-[#0A0A0F]">Berapa lama waktu yang dibutuhkan setiap minggu?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon flex-shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5 pb-5">
+          <p class="text-gray-500 text-sm leading-relaxed">Kami merekomendasikan minimal 10–15 jam per minggu untuk hasil optimal. Semua materi bisa diakses kapan saja, jadi kamu bisa belajar di waktu luang sambil tetap bekerja atau kuliah. Fleksibilitas adalah kunci program kami.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-gray-100">
+        <button class="faq-btn w-full flex items-center justify-between p-5 text-left cursor-pointer">
+          <span class="font-bold text-[#0A0A0F]">Apa yang membedakan VastGrowth dari platform lain?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon flex-shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5 pb-5">
+          <p class="text-gray-500 text-sm leading-relaxed">VastGrowth memiliki 3 keunggulan utama: (1) AI-powered learning path yang personal, (2) Project-based learning dengan real-world case dari perusahaan top, dan (3) Mentorship marketplace yang menghubungkan kamu langsung dengan profesional industri. Kami tidak hanya mengajarkan skill, tapi memastikan kamu siap kerja.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-gray-100">
+        <button class="faq-btn w-full flex items-center justify-between p-5 text-left cursor-pointer">
+          <span class="font-bold text-[#0A0A0F]">Apakah ada jaminan dapat kerja?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon flex-shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5 pb-5">
+          <p class="text-gray-500 text-sm leading-relaxed">Kami tidak menjanjikan pekerjaan karena itu bergantung pada banyak faktor, tetapi data kami menunjukkan 89% alumni mendapatkan pekerjaan dalam 6 bulan setelah lulus. Kami membantu menyiapkan CV, portfolio, dan menghubungkan kamu dengan 300+ perusahaan mitra kami.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-[#F8FAFC] rounded-2xl border border-gray-100">
+        <button class="faq-btn w-full flex items-center justify-between p-5 text-left cursor-pointer">
+          <span class="font-bold text-[#0A0A0F]">Bagaimana sistem pembayaran dan cicilan?</span>
+          <i data-lucide="plus" class="w-5 h-5 text-gray-400 faq-icon flex-shrink-0"></i>
+        </button>
+        <div class="faq-answer px-5 pb-5">
+          <p class="text-gray-500 text-sm leading-relaxed">Kami menyediakan berbagai opsi pembayaran: lunas dengan diskon 15%, cicilan 3/6/12 bulan tanpa bunga, dan beasiswa bagi yang memenuhi syarat. Untuk paket Pro, kamu bisa mulai dengan Rp99.000/bulan. Hubungi tim kami untuk konsultasi pilihan terbaik sesuai kondisimu.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───── CTA BANNER ───── -->
+<section class="py-20 px-6 bg-[#FACC15]">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-4xl md:text-5xl font-black text-[#0A0A0F] mb-5">Mulai Perjalanan Karirmu<br/>Hari Ini. Gratis.</h2>
+    <p class="text-[#0A0A0F]/70 text-lg mb-8">Bergabung dengan 15.000+ pelajar yang sudah membuktikan bahwa skill yang tepat mengubah karir.</p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href="register.html" class="inline-flex items-center gap-2 bg-[#0A0A0F] text-white font-black text-base px-8 py-4 rounded-xl hover:bg-gray-900 transition-colors">
+        Daftar Sekarang — Gratis
+        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+      </a>
+      <a href="courses.html" class="inline-flex items-center gap-2 border-2 border-[#0A0A0F]/30 text-[#0A0A0F] font-bold text-base px-8 py-4 rounded-xl hover:border-[#0A0A0F] transition-colors">
+        Lihat Semua Kelas
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ───── FOOTER ───── -->
+<footer class="bg-[#0A0A0F] text-gray-400 py-16 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 bg-[#FACC15] rounded-lg flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 4-6 4 8"/></svg>
+          </div>
+          <span class="text-lg font-black text-white tracking-tight">VastGrowth</span>
+        </div>
+        <p class="text-sm leading-relaxed mb-6 max-w-xs">Platform pembelajaran digital untuk mahasiswa, fresh graduate, dan profesional muda Indonesia.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 bg-white/5 rounded-lg flex items-center justify-center hover:bg-[#FACC15]/20 transition-colors" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4 text-white"></i></a>
+          <a href="#" class="w-9 h-9 bg-white/5 rounded-lg flex items-center justify-center hover:bg-[#FACC15]/20 transition-colors" aria-label="LinkedIn"><i data-lucide="linkedin" class="w-4 h-4 text-white"></i></a>
+          <a href="#" class="w-9 h-9 bg-white/5 rounded-lg flex items-center justify-center hover:bg-[#FACC15]/20 transition-colors" aria-label="YouTube"><i data-lucide="youtube" class="w-4 h-4 text-white"></i></a>
+          <a href="#" class="w-9 h-9 bg-white/5 rounded-lg flex items-center justify-center hover:bg-[#FACC15]/20 transition-colors" aria-label="TikTok"><i data-lucide="music-2" class="w-4 h-4 text-white"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-4 text-sm">Program</div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="courses.html?cat=uiux"        class="hover:text-[#FACC15] transition-colors">UI/UX Design</a></li>
+          <li><a href="courses.html?cat=data"        class="hover:text-[#FACC15] transition-colors">Data Science</a></li>
+          <li><a href="courses.html?cat=product"     class="hover:text-[#FACC15] transition-colors">Product Management</a></li>
+          <li><a href="courses.html?cat=engineering" class="hover:text-[#FACC15] transition-colors">Software Engineering</a></li>
+          <li><a href="courses.html?cat=marketing"   class="hover:text-[#FACC15] transition-colors">Digital Marketing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-4 text-sm">Platform</div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="courses.html"   class="hover:text-[#FACC15] transition-colors">Semua Kelas</a></li>
+          <li><a href="dashboard.html" class="hover:text-[#FACC15] transition-colors">Dashboard</a></li>
+          <li><a href="#how"           class="hover:text-[#FACC15] transition-colors">Cara Kerja</a></li>
+          <li><a href="#"              class="hover:text-[#FACC15] transition-colors">Mentorship</a></li>
+          <li><a href="#"              class="hover:text-[#FACC15] transition-colors">Sertifikasi</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-4 text-sm">Perusahaan</div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-[#FACC15] transition-colors">Tentang Kami</a></li>
+          <li><a href="#" class="hover:text-[#FACC15] transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-[#FACC15] transition-colors">Karir</a></li>
+          <li><a href="#" class="hover:text-[#FACC15] transition-colors">Kebijakan Privasi</a></li>
+          <li><a href="#" class="hover:text-[#FACC15] transition-colors">Syarat &amp; Ketentuan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs">
+      <p>&copy; 2026 VastGrowth. All rights reserved.</p>
+      <p>Platform Untuk Skill Siap Kerja · Kelompok 1 · Creativity &amp; Innovation</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const VG={
+  getSession:()=>JSON.parse(localStorage.getItem('vg_session')||'null'),
+  logout(){localStorage.removeItem('vg_session');window.location.href='login.html'}
+};
+
+// Navbar auth state
+(function(){
+  const s=VG.getSession();
+  const logoText=document.getElementById('nav-logo-text');
+  if(s){
+    document.getElementById('nav-guest').classList.add('hidden');
+    document.getElementById('nav-user').classList.remove('hidden');
+    document.getElementById('mob-guest').classList.add('hidden');
+    document.getElementById('mob-user').classList.remove('hidden');
+  }
+})();
+
+// Navbar scroll
+const nav=document.getElementById('navbar');
+const navLinks=document.querySelectorAll('.nav-link');
+const logoTxt=document.getElementById('nav-logo-text');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>60){
+    nav.classList.add('nav-scrolled');
+    navLinks.forEach(l=>{l.classList.remove('text-white/80','hover:text-white');l.classList.add('text-gray-600','hover:text-[#0A0A0F]');});
+    logoTxt.classList.remove('text-white');logoTxt.classList.add('text-[#0A0A0F]');
+    document.querySelectorAll('#nav-guest a:first-child').forEach(a=>{a.classList.remove('text-white/80','hover:text-white');a.classList.add('text-gray-600');});
+  } else {
+    nav.classList.remove('nav-scrolled');
+    navLinks.forEach(l=>{l.classList.add('text-white/80','hover:text-white');l.classList.remove('text-gray-600','hover:text-[#0A0A0F]');});
+    logoTxt.classList.add('text-white');logoTxt.classList.remove('text-[#0A0A0F]');
+  }
+});
+
+// Mobile menu
+document.getElementById('mob-btn').addEventListener('click',()=>{
+  document.getElementById('mob-menu').classList.toggle('hidden');
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const ans=item.querySelector('.faq-answer');
+    const icon=btn.querySelector('.faq-icon');
+    const isOpen=ans.classList.contains('open');
+    document.querySelectorAll('.faq-answer').forEach(a=>a.classList.remove('open'));
+    document.querySelectorAll('.faq-icon').forEach(i=>i.classList.remove('open'));
+    if(!isOpen){ans.classList.add('open');icon.classList.add('open');}
+  });
+});
+
+lucide.createIcons();
+</script>
+</body>
+</html>

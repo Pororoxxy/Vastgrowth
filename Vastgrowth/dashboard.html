@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dashboard — VastGrowth</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+*{font-family:'Plus Jakarta Sans',sans-serif}
+.sidebar-link{transition:all .18s;border-radius:.75rem;cursor:pointer}
+.sidebar-link.active,.sidebar-link:hover{background:#F1F5F9;color:#0A0A0F}
+.sidebar-link.active{font-weight:700;background:#0A0A0F;color:#fff}
+.sidebar-link.active i{color:#FACC15}
+.prog-bar{height:6px;border-radius:3px;background:#E5E7EB;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#2563EB,#EC4899)}
+.tab-btn{transition:all .2s;border-bottom:2px solid transparent;cursor:pointer}
+.tab-btn.active{border-color:#0A0A0F;color:#0A0A0F;font-weight:700}
+#sidebar{transition:transform .3s}
+</style>
+</head>
+<body class="bg-[#F8FAFC] antialiased text-[#0A0A0F]">
+
+<div class="flex h-screen overflow-hidden">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside id="sidebar" class="w-64 bg-white border-r border-gray-100 flex flex-col fixed inset-y-0 left-0 z-40 -translate-x-full lg:translate-x-0 transition-transform">
+  <!-- Logo -->
+  <div class="h-16 flex items-center gap-2 px-5 border-b border-gray-100 flex-shrink-0">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-[#FACC15] rounded-lg flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-8 4 4 4-6 4 8"/></svg>
+      </div>
+      <span class="text-lg font-black text-[#0A0A0F] tracking-tight">VastGrowth</span>
+    </a>
+  </div>
+
+  <!-- Nav links -->
+  <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">Menu Utama</p>
+    <button onclick="showTab('overview')" class="sidebar-link active w-full flex items-center gap-3 px-3 py-2.5 text-sm" id="sb-overview">
+      <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+    </button>
+    <button onclick="showTab('courses')" class="sidebar-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600" id="sb-courses">
+      <i data-lucide="play-circle" class="w-4 h-4"></i> Kursus Saya
+    </button>
+    <button onclick="showTab('mentorship')" class="sidebar-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600" id="sb-mentorship">
+      <i data-lucide="users-2" class="w-4 h-4"></i> Mentorship
+      <span class="ml-auto text-[10px] bg-[#EC4899] text-white rounded-full px-1.5 py-0.5 font-bold">1</span>
+    </button>
+    <button onclick="showTab('portfolio')" class="sidebar-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600" id="sb-portfolio">
+      <i data-lucide="folder-open" class="w-4 h-4"></i> Portfolio
+    </button>
+    <button onclick="showTab('achievements')" class="sidebar-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600" id="sb-achievements">
+      <i data-lucide="award" class="w-4 h-4"></i> Pencapaian
+    </button>
+
+    <div class="pt-4">
+      <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">Lainnya</p>
+      <a href="courses.html" class="sidebar-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 block">
+        <i data-lucide="search" class="w-4 h-4"></i> Temukan Kursus
+      </a>
+      <button onclick="showTab('settings')" class="sidebar-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600" id="sb-settings">
+        <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan
+      </button>
+    </div>
+  </nav>
+
+  <!-- User profile -->
+  <div class="border-t border-gray-100 p-4">
+    <div class="flex items-center gap-3">
+      <div id="sb-avatar" class="w-9 h-9 rounded-full bg-[#0A0A0F] flex items-center justify-center text-[#FACC15] text-xs font-black flex-shrink-0">?</div>
+      <div class="flex-1 min-w-0">
+        <p id="sb-name" class="text-sm font-bold text-[#0A0A0F] truncate">Loading...</p>
+        <p id="sb-email" class="text-xs text-gray-400 truncate">...</p>
+      </div>
+      <button onclick="VG.logout()" class="text-gray-400 hover:text-red-500 transition-colors cursor-pointer" title="Keluar">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- Sidebar overlay (mobile) -->
+<div id="overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+<!-- ═══ MAIN ═══ -->
+<div class="flex-1 flex flex-col lg:ml-64 min-w-0">
+
+  <!-- Top bar -->
+  <header class="h-16 bg-white border-b border-gray-100 flex items-center gap-4 px-6 flex-shrink-0 sticky top-0 z-20">
+    <!-- Mobile menu btn -->
+    <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg hover:bg-gray-100 cursor-pointer">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+
+    <div class="flex-1">
+      <h1 id="page-title" class="text-base font-black text-[#0A0A0F]">Overview</h1>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Notification -->
+      <button class="relative w-9 h-9 rounded-xl hover:bg-gray-100 flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="bell" class="w-5 h-5 text-gray-500"></i>
+        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-[#EC4899] rounded-full"></span>
+      </button>
+      <!-- Upgrade -->
+      <a href="#" class="hidden sm:inline-flex items-center gap-1.5 bg-[#FACC15] text-[#0A0A0F] text-xs font-black px-3 py-2 rounded-xl hover:bg-[#F59E0B] transition-colors">
+        <i data-lucide="zap" class="w-3.5 h-3.5"></i> Upgrade Pro
+      </a>
+    </div>
+  </header>
+
+  <!-- Page content -->
+  <main class="flex-1 overflow-y-auto p-6">
+
+    <!-- ── TAB: Overview ── -->
+    <div id="tab-overview">
+      <!-- Welcome -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-black text-[#0A0A0F] mb-1">Halo, <span id="welcome-name">Pelajar</span>! 👋</h2>
+        <p class="text-gray-500 text-sm">Lanjutkan belajarmu dan raih karir impianmu.</p>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-2xl p-5 border border-gray-100">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 bg-[#FACC15]/15 rounded-xl flex items-center justify-center">
+              <i data-lucide="play-circle" class="w-5 h-5 text-[#F59E0B]"></i>
+            </div>
+            <span class="text-xs text-green-500 font-bold bg-green-50 px-2 py-0.5 rounded-full">Aktif</span>
+          </div>
+          <div class="text-2xl font-black text-[#0A0A0F] mb-0.5">3</div>
+          <div class="text-xs text-gray-500">Kursus Berjalan</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-gray-100">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 bg-[#2563EB]/10 rounded-xl flex items-center justify-center">
+              <i data-lucide="clock" class="w-5 h-5 text-[#2563EB]"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-[#0A0A0F] mb-0.5">24<span class="text-sm font-bold text-gray-400">h</span></div>
+          <div class="text-xs text-gray-500">Jam Belajar</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-gray-100">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 bg-[#FACC15]/15 rounded-xl flex items-center justify-center">
+              <i data-lucide="star" class="w-5 h-5 text-[#F59E0B]"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-[#0A0A0F] mb-0.5">480</div>
+          <div class="text-xs text-gray-500">Total Points</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-gray-100">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 bg-[#10B981]/10 rounded-xl flex items-center justify-center">
+              <i data-lucide="award" class="w-5 h-5 text-[#10B981]"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-[#0A0A0F] mb-0.5">2</div>
+          <div class="text-xs text-gray-500">Sertifikat</div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+
+        <!-- Learning progress -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-100 p-6">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-black text-[#0A0A0F]">Progres Belajar</h3>
+            <button onclick="showTab('courses')" class="text-xs text-[#2563EB] font-bold hover:underline cursor-pointer">Lihat semua</button>
+          </div>
+          <div class="space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#EC4899]"></span>
+                  <span class="text-sm font-semibold text-[#0A0A0F]">UI/UX Design Fundamentals</span>
+                </div>
+                <span class="text-sm font-black text-[#EC4899]">72%</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:72%;background:linear-gradient(90deg,#EC4899,#F65616)"></div></div>
+              <p class="text-xs text-gray-400 mt-1">Modul 8 dari 12 · Minggu ini: 3 jam</p>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#F65616]"></span>
+                  <span class="text-sm font-semibold text-[#0A0A0F]">Data Analytics with Python</span>
+                </div>
+                <span class="text-sm font-black text-[#F65616]">45%</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:45%;background:linear-gradient(90deg,#F65616,#FACC15)"></div></div>
+              <p class="text-xs text-gray-400 mt-1">Modul 5 dari 16 · Minggu ini: 2 jam</p>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
+                  <span class="text-sm font-semibold text-[#0A0A0F]">Product Management Essentials</span>
+                </div>
+                <span class="text-sm font-black text-[#2563EB]">91%</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" style="width:91%;background:linear-gradient(90deg,#2563EB,#10B981)"></div></div>
+              <p class="text-xs text-gray-400 mt-1">Modul 13 dari 14 · <span class="text-green-500 font-semibold">Hampir selesai!</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming sessions + streak -->
+        <div class="space-y-5">
+          <!-- Streak -->
+          <div class="bg-[#0A0A0F] rounded-2xl p-5 text-white">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-3xl">🔥</span>
+              <div>
+                <div class="text-2xl font-black">7 Hari</div>
+                <div class="text-xs text-gray-400">Learning Streak</div>
+              </div>
+            </div>
+            <p class="text-xs text-gray-400">Pertahankan streak belajarmu! Belajar hari ini untuk tidak putus.</p>
+            <div class="flex gap-1.5 mt-3">
+              <div class="flex-1 h-2 bg-[#FACC15] rounded-full"></div>
+              <div class="flex-1 h-2 bg-[#FACC15] rounded-full"></div>
+              <div class="flex-1 h-2 bg-[#FACC15] rounded-full"></div>
+              <div class="flex-1 h-2 bg-[#FACC15] rounded-full"></div>
+              <div class="flex-1 h-2 bg-[#FACC15] rounded-full"></div>
+              <div class="flex-1 h-2 bg-[#FACC15] rounded-full"></div>
+              <div class="flex-1 h-2 bg-[#FACC15] rounded-full"></div>
+            </div>
+            <p class="text-xs text-gray-500 mt-1.5">Sem · Sen · Sel · Rab · Kam · Jum · Sab</p>
+          </div>
+
+          <!-- Upcoming mentor -->
+          <div class="bg-white rounded-2xl p-5 border border-gray-100">
+            <h3 class="font-black text-[#0A0A0F] mb-4 text-sm">Sesi Mentorship</h3>
+            <div class="flex items-start gap-3 p-3 bg-[#EC4899]/5 rounded-xl border border-[#EC4899]/20">
+              <div class="w-9 h-9 bg-[#EC4899] rounded-xl flex items-center justify-center text-white text-xs font-black flex-shrink-0">BW</div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-[#0A0A0F]">Budi Wicaksono</p>
+                <p class="text-xs text-gray-400">UI/UX Lead · Gojek</p>
+                <p class="text-xs text-[#EC4899] font-bold mt-1">Hari ini · 19:00 WIB</p>
+              </div>
+            </div>
+            <button class="mt-3 w-full bg-[#0A0A0F] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-gray-800 transition-colors cursor-pointer">
+              Bergabung Sekarang
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recommended courses -->
+      <div class="mt-8">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="font-black text-[#0A0A0F]">Direkomendasikan Untukmu</h3>
+          <a href="courses.html" class="text-xs text-[#2563EB] font-bold hover:underline">Lihat semua</a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <a href="courses.html" class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow block group">
+            <div class="h-2 bg-[#8B5CF6]"></div>
+            <div class="p-5">
+              <div class="text-xs font-bold text-[#8B5CF6] uppercase tracking-widest mb-2">Software Engineering</div>
+              <h4 class="font-black text-[#0A0A0F] text-sm mb-1 group-hover:text-[#2563EB] transition-colors">React & Next.js Mastery</h4>
+              <p class="text-xs text-gray-400 mb-3">David Candra · 18 minggu</p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3 text-[#FACC15] fill-[#FACC15]"></i><span class="text-xs font-bold">4.9</span></div>
+                <span class="text-sm font-black text-[#0A0A0F]">Rp 1,8jt</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="courses.html" class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow block group">
+            <div class="h-2 bg-[#10B981]"></div>
+            <div class="p-5">
+              <div class="text-xs font-bold text-[#10B981] uppercase tracking-widest mb-2">Digital Marketing</div>
+              <h4 class="font-black text-[#0A0A0F] text-sm mb-1 group-hover:text-[#2563EB] transition-colors">SEO & Content Marketing</h4>
+              <p class="text-xs text-gray-400 mb-3">Nadia Sari · 8 minggu</p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3 text-[#FACC15] fill-[#FACC15]"></i><span class="text-xs font-bold">4.7</span></div>
+                <span class="text-sm font-black text-[#0A0A0F]">Rp 850rb</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="courses.html" class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow block group">
+            <div class="h-2 bg-[#F59E0B]"></div>
+            <div class="p-5">
+              <div class="text-xs font-bold text-[#F59E0B] uppercase tracking-widest mb-2">Business Dev</div>
+              <h4 class="font-black text-[#0A0A0F] text-sm mb-1 group-hover:text-[#2563EB] transition-colors">Financial Modeling & Analysis</h4>
+              <p class="text-xs text-gray-400 mb-3">Fajar Nugroho · 12 minggu</p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1"><i data-lucide="star" class="w-3 h-3 text-[#FACC15] fill-[#FACC15]"></i><span class="text-xs font-bold">4.8</span></div>
+                <span class="text-sm font-black text-[#0A0A0F]">Rp 1,25jt</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: My Courses ── -->
+    <div id="tab-courses" class="hidden">
+      <div class="mb-6">
+        <h2 class="text-2xl font-black text-[#0A0A0F] mb-1">Kursus Saya</h2>
+        <p class="text-gray-500 text-sm">Pantau dan lanjutkan progress belajarmu.</p>
+      </div>
+      <div class="space-y-4">
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col sm:flex-row gap-4 hover:shadow-sm transition-shadow">
+          <div class="w-full sm:w-32 h-20 bg-[#EC4899]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i data-lucide="pen-tool" class="w-8 h-8 text-[#EC4899]"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-[#EC4899] mb-1">UI/UX DESIGN</div>
+            <h3 class="font-black text-[#0A0A0F] mb-1">UI/UX Design Fundamentals</h3>
+            <p class="text-xs text-gray-400 mb-3">Instruktur: Budi Santoso · Modul 8 dari 12</p>
+            <div class="prog-bar max-w-sm"><div class="prog-fill" style="width:72%;background:#EC4899"></div></div>
+            <p class="text-xs text-gray-400 mt-1">72% selesai</p>
+          </div>
+          <div class="flex flex-col gap-2 flex-shrink-0">
+            <button class="bg-[#0A0A0F] text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-gray-800 transition-colors cursor-pointer">Lanjutkan</button>
+            <button class="border border-gray-200 text-gray-600 text-xs font-semibold px-5 py-2.5 rounded-xl hover:bg-gray-50 cursor-pointer">Detail</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col sm:flex-row gap-4 hover:shadow-sm transition-shadow">
+          <div class="w-full sm:w-32 h-20 bg-[#F65616]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i data-lucide="bar-chart-3" class="w-8 h-8 text-[#F65616]"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-[#F65616] mb-1">DATA SCIENCE</div>
+            <h3 class="font-black text-[#0A0A0F] mb-1">Data Analytics with Python</h3>
+            <p class="text-xs text-gray-400 mb-3">Instruktur: Sari Dewi · Modul 5 dari 16</p>
+            <div class="prog-bar max-w-sm"><div class="prog-fill" style="width:45%;background:#F65616"></div></div>
+            <p class="text-xs text-gray-400 mt-1">45% selesai</p>
+          </div>
+          <div class="flex flex-col gap-2 flex-shrink-0">
+            <button class="bg-[#0A0A0F] text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-gray-800 transition-colors cursor-pointer">Lanjutkan</button>
+            <button class="border border-gray-200 text-gray-600 text-xs font-semibold px-5 py-2.5 rounded-xl hover:bg-gray-50 cursor-pointer">Detail</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col sm:flex-row gap-4 hover:shadow-sm transition-shadow">
+          <div class="w-full sm:w-32 h-20 bg-[#2563EB]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i data-lucide="layers" class="w-8 h-8 text-[#2563EB]"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-[#2563EB] mb-1">PRODUCT MANAGEMENT</div>
+            <h3 class="font-black text-[#0A0A0F] mb-1">Product Management Essentials</h3>
+            <p class="text-xs text-gray-400 mb-3">Instruktur: Ari Wibowo · Modul 13 dari 14</p>
+            <div class="prog-bar max-w-sm"><div class="prog-fill" style="width:91%;background:#2563EB"></div></div>
+            <p class="text-xs text-gray-400 mt-1">91% selesai · <span class="text-green-500 font-semibold">Hampir selesai!</span></p>
+          </div>
+          <div class="flex flex-col gap-2 flex-shrink-0">
+            <button class="bg-green-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-green-600 transition-colors cursor-pointer">Selesaikan</button>
+            <button class="border border-gray-200 text-gray-600 text-xs font-semibold px-5 py-2.5 rounded-xl hover:bg-gray-50 cursor-pointer">Detail</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Mentorship ── -->
+    <div id="tab-mentorship" class="hidden">
+      <div class="mb-6">
+        <h2 class="text-2xl font-black text-[#0A0A0F] mb-1">Mentorship</h2>
+        <p class="text-gray-500 text-sm">Sesi 1-on-1 dengan mentor profesional dari perusahaan top.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-[#EC4899]/5 border border-[#EC4899]/20 rounded-2xl p-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-[#EC4899] rounded-2xl flex items-center justify-center text-white font-black">BW</div>
+            <div>
+              <p class="font-black text-[#0A0A0F]">Budi Wicaksono</p>
+              <p class="text-xs text-gray-500">UI/UX Lead · Gojek · 8 tahun exp.</p>
+            </div>
+            <span class="ml-auto text-xs bg-[#EC4899] text-white px-2.5 py-1 rounded-full font-bold">Hari ini</span>
+          </div>
+          <div class="bg-white rounded-xl p-3 mb-4">
+            <p class="text-xs text-gray-500 mb-1">Sesi selanjutnya</p>
+            <p class="text-sm font-black text-[#0A0A0F]">Jumat, 30 Mei 2026 · 19:00–20:00 WIB</p>
+          </div>
+          <button class="w-full bg-[#EC4899] text-white text-sm font-black py-3 rounded-xl hover:bg-[#DB2777] transition-colors cursor-pointer">
+            Bergabung ke Sesi
+          </button>
+        </div>
+
+        <div class="bg-white border border-gray-100 rounded-2xl p-5">
+          <h3 class="font-black text-[#0A0A0F] mb-4">Mentor Tersedia</h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer">
+              <div class="w-10 h-10 bg-[#2563EB] rounded-xl flex items-center justify-center text-white text-xs font-black">AW</div>
+              <div class="flex-1">
+                <p class="text-sm font-bold text-[#0A0A0F]">Ari Wibowo</p>
+                <p class="text-xs text-gray-400">Product Manager · Tokopedia</p>
+              </div>
+              <button class="text-xs text-[#2563EB] font-bold border border-[#2563EB] px-3 py-1.5 rounded-lg hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer">Book</button>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer">
+              <div class="w-10 h-10 bg-[#F65616] rounded-xl flex items-center justify-center text-white text-xs font-black">SD</div>
+              <div class="flex-1">
+                <p class="text-sm font-bold text-[#0A0A0F]">Sari Dewi</p>
+                <p class="text-xs text-gray-400">Data Scientist · Traveloka</p>
+              </div>
+              <button class="text-xs text-[#2563EB] font-bold border border-[#2563EB] px-3 py-1.5 rounded-lg hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer">Book</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Portfolio ── -->
+    <div id="tab-portfolio" class="hidden">
+      <div class="mb-6">
+        <h2 class="text-2xl font-black text-[#0A0A0F] mb-1">Portfolio</h2>
+        <p class="text-gray-500 text-sm">Project nyata yang kamu kerjakan selama belajar.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+          <div class="h-32 bg-gradient-to-br from-[#EC4899]/20 to-[#F65616]/20 flex items-center justify-center">
+            <i data-lucide="layout" class="w-12 h-12 text-[#EC4899]"></i>
+          </div>
+          <div class="p-4">
+            <div class="text-xs font-bold text-[#EC4899] mb-1">UI/UX</div>
+            <h3 class="font-black text-sm text-[#0A0A0F] mb-2">Redesign App E-Commerce</h3>
+            <p class="text-xs text-gray-400 mb-3">Figma · User Research · Prototyping</p>
+            <div class="flex gap-2">
+              <button class="flex-1 text-xs font-bold text-[#2563EB] border border-[#2563EB] py-2 rounded-lg hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer">Lihat</button>
+              <button class="flex-1 text-xs font-bold text-gray-600 border border-gray-200 py-2 rounded-lg hover:bg-gray-50 cursor-pointer">Edit</button>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+          <div class="h-32 bg-gradient-to-br from-[#2563EB]/20 to-[#8B5CF6]/20 flex items-center justify-center">
+            <i data-lucide="bar-chart-2" class="w-12 h-12 text-[#2563EB]"></i>
+          </div>
+          <div class="p-4">
+            <div class="text-xs font-bold text-[#2563EB] mb-1">PRODUCT</div>
+            <h3 class="font-black text-sm text-[#0A0A0F] mb-2">PRD: Fitur Pembayaran</h3>
+            <p class="text-xs text-gray-400 mb-3">Product Strategy · Roadmap · OKR</p>
+            <div class="flex gap-2">
+              <button class="flex-1 text-xs font-bold text-[#2563EB] border border-[#2563EB] py-2 rounded-lg hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer">Lihat</button>
+              <button class="flex-1 text-xs font-bold text-gray-600 border border-gray-200 py-2 rounded-lg hover:bg-gray-50 cursor-pointer">Edit</button>
+            </div>
+          </div>
+        </div>
+        <div class="bg-[#F8FAFC] rounded-2xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center p-8 text-center hover:border-[#2563EB] transition-colors cursor-pointer group">
+          <div class="w-10 h-10 bg-gray-100 group-hover:bg-[#2563EB]/10 rounded-xl flex items-center justify-center mb-3 transition-colors">
+            <i data-lucide="plus" class="w-5 h-5 text-gray-400 group-hover:text-[#2563EB]"></i>
+          </div>
+          <p class="text-sm font-bold text-gray-400 group-hover:text-[#2563EB] transition-colors">Tambah Project</p>
+          <p class="text-xs text-gray-300 mt-1">Upload project baru</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Achievements ── -->
+    <div id="tab-achievements" class="hidden">
+      <div class="mb-6">
+        <h2 class="text-2xl font-black text-[#0A0A0F] mb-1">Pencapaian</h2>
+        <p class="text-gray-500 text-sm">Badge dan sertifikat yang sudah kamu raih.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 text-center">
+          <div class="text-4xl mb-3">🏆</div>
+          <p class="font-black text-sm text-[#0A0A0F] mb-1">First Step</p>
+          <p class="text-xs text-gray-400">Selesaikan kursus pertama</p>
+          <span class="mt-2 inline-block text-xs bg-[#FACC15]/15 text-[#F59E0B] px-2.5 py-1 rounded-full font-bold">Diraih</span>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 text-center">
+          <div class="text-4xl mb-3">🔥</div>
+          <p class="font-black text-sm text-[#0A0A0F] mb-1">7-Day Streak</p>
+          <p class="text-xs text-gray-400">Belajar 7 hari berturut-turut</p>
+          <span class="mt-2 inline-block text-xs bg-[#FACC15]/15 text-[#F59E0B] px-2.5 py-1 rounded-full font-bold">Diraih</span>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 text-center opacity-50">
+          <div class="text-4xl mb-3 grayscale">⭐</div>
+          <p class="font-black text-sm text-[#0A0A0F] mb-1">Top Learner</p>
+          <p class="text-xs text-gray-400">Masuk top 10% pelajar</p>
+          <span class="mt-2 inline-block text-xs bg-gray-100 text-gray-400 px-2.5 py-1 rounded-full font-bold">Terkunci</span>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-5 text-center opacity-50">
+          <div class="text-4xl mb-3 grayscale">🎓</div>
+          <p class="font-black text-sm text-[#0A0A0F] mb-1">Graduate</p>
+          <p class="text-xs text-gray-400">Selesaikan semua kursus</p>
+          <span class="mt-2 inline-block text-xs bg-gray-100 text-gray-400 px-2.5 py-1 rounded-full font-bold">Terkunci</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: Settings ── -->
+    <div id="tab-settings" class="hidden">
+      <div class="mb-6">
+        <h2 class="text-2xl font-black text-[#0A0A0F] mb-1">Pengaturan</h2>
+        <p class="text-gray-500 text-sm">Kelola akun dan preferensi belajarmu.</p>
+      </div>
+      <div class="max-w-2xl space-y-5">
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <h3 class="font-black text-[#0A0A0F] mb-5">Profil</h3>
+          <div class="flex items-center gap-4 mb-6">
+            <div id="set-avatar" class="w-16 h-16 rounded-2xl bg-[#0A0A0F] flex items-center justify-center text-[#FACC15] text-xl font-black">?</div>
+            <div>
+              <button class="text-sm font-bold text-[#2563EB] border border-[#2563EB] px-4 py-2 rounded-xl hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer">Ubah Foto</button>
+              <p class="text-xs text-gray-400 mt-1.5">JPG, PNG, max 2MB</p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1.5">Nama Lengkap</label>
+              <input id="set-name" type="text" class="w-full border-2 border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#2563EB] transition-colors"/>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1.5">Email</label>
+              <input id="set-email" type="email" class="w-full border-2 border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#2563EB] transition-colors bg-gray-50" readonly/>
+            </div>
+          </div>
+          <button class="mt-5 bg-[#0A0A0F] text-white text-sm font-black px-6 py-2.5 rounded-xl hover:bg-gray-800 transition-colors cursor-pointer">Simpan Perubahan</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-100 p-6">
+          <h3 class="font-black text-[#0A0A0F] mb-5">Notifikasi</h3>
+          <div class="space-y-4">
+            <label class="flex items-center justify-between cursor-pointer">
+              <div><p class="text-sm font-semibold text-[#0A0A0F]">Pengingat belajar harian</p><p class="text-xs text-gray-400">Notifikasi setiap hari pukul 20:00</p></div>
+              <div class="relative"><input type="checkbox" class="sr-only peer" checked/><div class="w-11 h-6 bg-gray-200 peer-checked:bg-[#0A0A0F] rounded-full transition-colors peer-checked:after:translate-x-5 after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-transform after:content-['']"></div></div>
+            </label>
+            <label class="flex items-center justify-between cursor-pointer">
+              <div><p class="text-sm font-semibold text-[#0A0A0F]">Update kursus baru</p><p class="text-xs text-gray-400">Email saat ada kursus yang relevan</p></div>
+              <div class="relative"><input type="checkbox" class="sr-only peer" checked/><div class="w-11 h-6 bg-gray-200 peer-checked:bg-[#0A0A0F] rounded-full transition-colors peer-checked:after:translate-x-5 after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition-transform after:content-['']"></div></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-red-50 rounded-2xl border border-red-100 p-6">
+          <h3 class="font-black text-red-600 mb-2">Zona Berbahaya</h3>
+          <p class="text-xs text-red-400 mb-4">Tindakan ini tidak dapat dibatalkan. Pikirkan baik-baik.</p>
+          <button onclick="if(confirm('Yakin ingin keluar?'))VG.logout()" class="bg-red-600 text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-red-700 transition-colors cursor-pointer">Keluar dari Akun</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<script>
+const VG={
+  getSession:()=>JSON.parse(localStorage.getItem('vg_session')||'null'),
+  logout(){localStorage.removeItem('vg_session');window.location.href='login.html'}
+};
+
+// Protect route
+const session=VG.getSession();
+if(!session)window.location.href='login.html';
+
+// Populate user info
+document.getElementById('welcome-name').textContent=session.name.split(' ')[0];
+document.getElementById('sb-name').textContent=session.name;
+document.getElementById('sb-email').textContent=session.email;
+document.getElementById('sb-avatar').textContent=session.avatar||session.name.slice(0,2).toUpperCase();
+document.getElementById('set-avatar').textContent=session.avatar||session.name.slice(0,2).toUpperCase();
+document.getElementById('set-name').value=session.name;
+document.getElementById('set-email').value=session.email;
+
+// Tab switching
+const tabs=['overview','courses','mentorship','portfolio','achievements','settings'];
+function showTab(name){
+  tabs.forEach(t=>{
+    document.getElementById('tab-'+t).classList.add('hidden');
+    const sb=document.getElementById('sb-'+t);
+    if(sb){sb.classList.remove('active');sb.classList.add('text-gray-600');}
+  });
+  document.getElementById('tab-'+name).classList.remove('hidden');
+  const sb=document.getElementById('sb-'+name);
+  if(sb){sb.classList.add('active');sb.classList.remove('text-gray-600');}
+  const titles={overview:'Overview',courses:'Kursus Saya',mentorship:'Mentorship',portfolio:'Portfolio',achievements:'Pencapaian',settings:'Pengaturan'};
+  document.getElementById('page-title').textContent=titles[name]||name;
+}
+
+// Mobile sidebar
+function toggleSidebar(){
+  const sb=document.getElementById('sidebar');
+  const ov=document.getElementById('overlay');
+  sb.classList.toggle('-translate-x-full');
+  ov.classList.toggle('hidden');
+}
+
+lucide.createIcons();
+</script>
+</body>
+</html>
